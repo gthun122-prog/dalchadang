@@ -11,5 +11,16 @@
 </head>
 <body>
 <iframe id="phone" src="./index.html" title="달차당"></iframe>
+<script>
+  var f = document.getElementById('phone');
+  f.addEventListener('load', function () {
+    try {
+      var d = f.contentDocument;
+      var s = d.createElement('style');
+      s.textContent = 'html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important}html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}';
+      d.head.appendChild(s);
+    } catch (e) {}
+  });
+</script>
 </body>
 </html>
