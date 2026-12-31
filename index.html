@@ -2055,7 +2055,7 @@ window.SJ = SJ;
       S.profile.name = name;
       S.profile.age = isNaN(age) ? null : age;
       LS.set('sj:profile', JSON.stringify(S.profile));
-      renderHeader(); renderQuick(); renderTeaser();
+      renderHeader(); renderQuick(); renderTeaser(); renderChatStatic();
       toast(t('saved'));
     });
     // chart form
@@ -2079,7 +2079,7 @@ window.SJ = SJ;
       S.profile = profile; S.chart = chart;
       LS.set('sj:profile', JSON.stringify(profile));
       saveHist({ type: 'saju', ts: Date.now(), name: profile.name, summary: SJ.STEMS_H[chart.p.d.s] + SJ.BRANCHES_H[chart.p.d.b] + ' · ' + t('dm' + chart.p.d.s + 't'), profile: profile });
-      renderHeader(); renderSajuResult(); renderHistory(); renderTeaser(); renderQuick();
+      renderHeader(); renderSajuResult(); renderHistory(); renderTeaser(); renderQuick(); renderChatStatic();
       var el = $("#sajuResult"); if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
     });
     // delegated clicks
@@ -2115,7 +2115,7 @@ window.SJ = SJ;
         if (it.type === 'saju' && it.profile) {
           fillForm(it.profile);
           var ch = makeChart(it.profile);
-          if (ch) { S.profile = it.profile; S.chart = ch; renderSajuResult(); renderTeaser(); renderHeader(); }
+          if (ch) { S.profile = it.profile; S.chart = ch; renderSajuResult(); renderTeaser(); renderHeader(); renderChatStatic(); }
           switchTab('chart');
         } else if (it.type === 'compat' && it.a && it.b) {
           S.compat = computeCompat(it.a, it.b); S.quick = 'compat';
