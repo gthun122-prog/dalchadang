@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b211f">
+<meta name="description" content="달차당 — 만세력 사주팔자, 명리학 십신·12운성·대운, 오늘의 운세, 궁합. 124개 언어 월드판.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>달차당 · DalChaDang</title>
+<style>
+:root{
+  --bg:#0b211f; --bg-2:#0e2a26; --panel:rgba(7,28,25,.72); --line:rgba(230,184,76,.24);
+  --cream:#F5E9CE; --cream-2:#efe0bf; --ink:#2a2014; --ink-2:#5e4d36;
+  --red:#C03E2E; --green:#4B7562; --gold:#E6B84C; --gold-2:#f0cf86;
+  --text:#f4ecd8; --muted:#a9bdb3;
+  --wood:#7db98d; --fire:#e2796a; --earth:#d3ab6b; --metal:#e6e0d2; --water:#7ea6d8;
+  --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif;
+  --font-serif:'Hahmlet',Georgia,'Noto Serif KR',serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body); color:var(--text); min-height:100vh; line-height:1.5;
+  background:
+    radial-gradient(70% 46% at 88% 6%, rgba(245,233,206,.30) 0%, rgba(245,233,206,.10) 34%, transparent 64%),
+    radial-gradient(60% 40% at 10% 30%, rgba(24,80,70,.55), transparent 70%),
+    linear-gradient(180deg,#0e2b27 0%, #0a211e 55%, #071a18 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25) 70%, transparent);
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#app{position:relative; z-index:1; max-width:560px; margin:0 auto; padding:0 14px calc(92px + env(safe-area-inset-bottom));}
+
+/* ---------- header ---------- */
+.hd{position:sticky; top:0; z-index:30; margin:0 -14px; padding:10px 14px 8px;
+  background:linear-gradient(180deg, rgba(11,33,31,.96) 0%, rgba(11,33,31,.86) 70%, rgba(11,33,31,0) 100%);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);}
+.hd-row1{display:flex; align-items:center; gap:8px; justify-content:space-between;}
+.brand{display:flex; align-items:center; gap:8px; min-width:0; flex:0 1 auto;}
+.lantern{font-size:24px; line-height:1; flex:none; filter:drop-shadow(0 0 10px rgba(230,120,60,.55));}
+.brand h1{font-family:var(--font-serif); font-weight:700; font-size:clamp(21px,6.2vw,30px); margin:0; letter-spacing:.02em; color:var(--cream); white-space:nowrap; line-height:1.15;}
+.hd-right{display:flex; align-items:center; gap:6px; flex:none;}
+.pill{display:inline-flex; align-items:center; gap:5px; min-height:42px; padding:0 12px; border-radius:999px;
+  background:rgba(8,30,27,.7); border:1px solid var(--line); color:var(--cream); font-size:13.5px; font-weight:700; white-space:nowrap;}
+.pill:active{transform:scale(.97)}
+.lang-pill #langName{max-width:24vw; overflow:hidden; text-overflow:ellipsis;}
+.lang-pill .lcount{opacity:.75; font-weight:600;}
+.coin-pill{background:linear-gradient(180deg,#f0c665,#d9a23a); color:#3a2708; border-color:rgba(255,235,180,.7); font-weight:800; padding:0 13px;}
+.coin-pill .coin-ico{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e6b84c 60%,#b9832a);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#6b4a10;font-weight:900}
+@media (max-width:399px){ .lang-pill .lcount{display:none} .pill{padding:0 10px;font-size:13px} }
+.hd-row2{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;}
+.hd-date{font-size:13px; color:var(--muted); font-weight:600; margin-inline-end:auto; white-space:nowrap;}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 16px; border-radius:999px; font-weight:800; font-size:14.5px; color:#fff9ec; transition:transform .08s ease, filter .15s ease;}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.72}
+.btn.green{background:linear-gradient(180deg,#557f6b,#3e6454); box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.btn.red{background:linear-gradient(180deg,#d24a39,#a83527); box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.btn.gold{background:linear-gradient(180deg,#f0c665,#d9a23a); color:#3a2708;}
+.btn.ghost{background:rgba(245,233,206,.08); border:1px solid var(--line); color:var(--cream); font-weight:700;}
+.btn.sm{min-height:40px; padding:0 12px; font-size:13.5px;}
+
+/* ---------- panels ---------- */
+.panel{padding-top:6px; animation:fade .25s ease}
+.hidden{display:none !important}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+/* ---------- hero ---------- */
+.hero{position:relative; border-radius:26px; overflow:hidden; background:#141b18; aspect-ratio:3/4; box-shadow:0 18px 40px rgba(0,0,0,.42); border:1px solid rgba(230,184,76,.22); touch-action:pan-y;}
+.hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(var(--z,1.06)); transition:transform .45s ease; transform-origin:50% 34%;}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,15,13,.62) 0%, rgba(6,15,13,0) 26%, rgba(6,15,13,0) 58%, rgba(6,15,13,.55) 100%); pointer-events:none;}
+.hero-top{position:absolute; z-index:2; inset-inline:12px; top:12px; display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+.hero-chip{background:rgba(10,14,12,.66); backdrop-filter:blur(6px); border:1px solid rgba(245,233,206,.16); border-radius:16px; padding:8px 12px; max-width:72%;}
+.hero-name{display:flex; align-items:center; gap:8px; font-family:var(--font-serif); font-size:20px; font-weight:700; color:var(--cream); line-height:1.2;}
+.ai-badge{font-family:var(--font-body); font-size:11px; font-weight:800; background:rgba(245,233,206,.18); border:1px solid rgba(245,233,206,.3); border-radius:6px; padding:2px 6px; color:#e9e0cc;}
+.hero-info{font-size:12.5px; color:#e8dcc2; margin-top:3px; line-height:1.35;}
+.press-pill{flex:none; min-height:42px; background:rgba(10,14,12,.7); border:1px solid rgba(230,184,76,.5); border-radius:999px; color:var(--gold-2); font-weight:800; font-size:13.5px; padding:0 13px; display:inline-flex; align-items:center; gap:4px;}
+.press-pill:active{transform:scale(.95)}
+.zoom-ctl{position:absolute; z-index:2; inset-inline-end:12px; top:42%; display:flex; flex-direction:column; gap:10px;}
+.zbtn{width:46px; height:46px; border-radius:50%; background:rgba(10,14,12,.62); border:1px solid rgba(245,233,206,.28); color:var(--cream); font-size:22px; font-weight:600; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(4px);}
+.zbtn.auto{font-size:12.5px; font-weight:800; color:#3a2708; background:linear-gradient(180deg,#f0c665,#d9a23a); border-color:rgba(255,235,180,.8); width:46px;height:46px;}
+.zbtn.auto[aria-pressed="false"]{background:rgba(10,14,12,.62); color:var(--cream); border-color:rgba(245,233,206,.28);}
+.zbtn:active{transform:scale(.94)}
+.bubble{position:absolute; z-index:2; inset-inline:12px; bottom:12px; background:linear-gradient(180deg,#f8eed6,#efe1c0); color:var(--ink); border-radius:22px; padding:15px 16px 12px; box-shadow:0 10px 24px rgba(0,0,0,.35);}
+.bubble p{margin:0; font-family:var(--font-serif); font-weight:700; font-size:clamp(16.5px,4.5vw,20px); line-height:1.55; letter-spacing:-.005em;}
+.bubble .status{margin-top:8px; font-family:var(--font-body); font-weight:600; font-size:12.5px; color:#7a6444; line-height:1.4;}
+
+/* quick buttons under hero */
+.quick-row{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px;}
+.qbtn{min-height:64px; border-radius:16px; background:var(--panel); border:1px solid var(--line); color:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:12.5px; font-weight:700; padding:6px 4px; text-align:center; line-height:1.25;}
+.qbtn b{font-size:19px; font-weight:400}
+.qbtn:active{transform:scale(.96)}
+.qbtn[aria-pressed="true"]{border-color:var(--gold); background:rgba(230,184,76,.14);}
+
+/* ---------- cards & forms ---------- */
+.card{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:15px; margin-top:14px; backdrop-filter:blur(6px);}
+.card h2{font-family:var(--font-serif); font-size:19px; margin:0 0 10px; color:var(--cream); letter-spacing:.01em;}
+.card h3{font-size:14.5px; margin:16px 0 8px; color:var(--gold-2); font-weight:800; letter-spacing:.02em;}
+.card h3:first-child{margin-top:0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px; line-height:1.5}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.row > *{min-width:0}
+.grow{flex:1 1 140px}
+.field{display:flex; flex-direction:column; gap:5px; margin-top:10px;}
+.field > label{font-size:12.5px; font-weight:700; color:var(--muted);}
+.input, select.input{width:100%; min-height:46px; padding:0 12px; border-radius:12px; border:1px solid rgba(230,184,76,.3); background:rgba(4,20,18,.62); color:var(--text); font-size:16px; color-scheme:dark;}
+.input::placeholder{color:#7f948c}
+.seg{display:inline-flex; background:rgba(4,20,18,.62); border:1px solid rgba(230,184,76,.3); border-radius:12px; padding:3px; gap:2px;}
+.seg button{min-height:40px; padding:0 14px; border-radius:9px; font-size:14px; font-weight:700; color:var(--muted);}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#f0c665,#d9a23a); color:#3a2708;}
+.seg button:active{transform:scale(.97)}
+.check{display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:14px; color:var(--cream); font-weight:600;}
+.check input{width:20px; height:20px; accent-color:#d9a23a;}
+.actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+.actions .btn{flex:1 1 auto;}
+
+/* result: pillars */
+.birthline{font-size:13px; color:var(--muted); margin:2px 0 12px; line-height:1.5;}
+.pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:7px;}
+.pillar{background:rgba(245,233,206,.06); border:1px solid rgba(245,233,206,.12); border-radius:14px; padding:8px 4px 10px; text-align:center;}
+.pillar.day{border-color:rgba(230,184,76,.65); background:rgba(230,184,76,.10);}
+.pillar .pl{font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px;}
+.pillar .hz{font-family:var(--font-serif); font-size:31px; font-weight:700; line-height:1.12; display:block;}
+.pillar .ro{font-size:10.5px; color:var(--muted); display:block; margin-top:-1px;}
+.pillar .div{height:1px; background:rgba(245,233,206,.14); margin:5px 4px;}
+.pillar .tg{font-size:11.5px; font-weight:700; color:var(--gold-2); line-height:1.3;}
+.pillar .st{font-size:11px; color:var(--muted); line-height:1.3; margin-top:2px;}
+.pillar .hid{font-size:11px; color:#cbbd9f; margin-top:3px; line-height:1.35;}
+.pillar .el{display:inline-block; font-size:10px; font-weight:800; padding:1px 6px; border-radius:999px; margin-top:4px; background:rgba(0,0,0,.25);}
+.el-wood{color:var(--wood)} .el-fire{color:var(--fire)} .el-earth{color:var(--earth)} .el-metal{color:var(--metal)} .el-water{color:var(--water)}
+.bar-bg{background:rgba(245,233,206,.08); border-radius:999px; height:10px; overflow:hidden;}
+.bar-fill{height:100%; border-radius:999px;}
+.elrow{display:grid; grid-template-columns:78px 1fr 58px; align-items:center; gap:8px; margin-top:8px; font-size:13px; font-weight:700;}
+.elrow .cnt{text-align:end; font-size:12px; color:var(--muted); font-weight:600;}
+.chips{display:flex; flex-wrap:wrap; gap:6px;}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:rgba(245,233,206,.09); border:1px solid rgba(245,233,206,.14); font-size:12.5px; font-weight:700; color:var(--cream);}
+.chip.gold{border-color:rgba(230,184,76,.55); color:var(--gold-2); background:rgba(230,184,76,.10);}
+.dot{width:12px; height:12px; border-radius:50%; display:inline-block;}
+.dm-title{font-family:var(--font-serif); font-size:20px; font-weight:700; color:var(--cream);}
+.dm-desc{font-size:14.5px; line-height:1.65; color:#e7dfc9; margin-top:4px;}
+
+/* score ring */
+.ring-wrap{display:flex; align-items:center; gap:16px;}
+.ring{position:relative; width:112px; height:112px; flex:none;}
+.ring svg{width:112px; height:112px; transform:rotate(-90deg);}
+.ring .val{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.ring .val b{font-family:var(--font-serif); font-size:32px; line-height:1;}
+.ring .val span{font-size:10.5px; color:var(--muted); font-weight:700; margin-top:2px;}
+.metric{display:grid; grid-template-columns:52px 1fr 62px; gap:8px; align-items:center; margin-top:9px; font-size:13.5px; font-weight:700;}
+.metric .rt{text-align:end; font-size:12px; color:var(--gold-2); font-weight:700;}
+
+/* details / accordion */
+details.acc{margin-top:12px; border:1px solid rgba(245,233,206,.12); border-radius:14px; background:rgba(245,233,206,.04); overflow:hidden;}
+details.acc > summary{list-style:none; cursor:pointer; padding:13px 14px; font-weight:800; font-size:14px; color:var(--cream); display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:46px;}
+details.acc > summary::-webkit-details-marker{display:none}
+details.acc > summary::after{content:"＋"; color:var(--gold); font-weight:700; font-size:16px;}
+details.acc[open] > summary::after{content:"－";}
+details.acc .acc-body{padding:0 12px 12px;}
+table.tb{width:100%; border-collapse:collapse; font-size:12.5px;}
+table.tb th,table.tb td{padding:7px 5px; border-bottom:1px solid rgba(245,233,206,.1); text-align:center;}
+table.tb th{color:var(--muted); font-weight:700; font-size:11.5px;}
+table.tb td.l{text-align:start}
+
+/* history items */
+.hitem{display:flex; align-items:center; gap:10px; padding:10px 2px; border-bottom:1px solid rgba(245,233,206,.1);}
+.hitem:last-child{border-bottom:0}
+.hitem .hi-main{flex:1; min-width:0}
+.hitem .hi-t{font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.hitem .hi-s{font-size:12px; color:var(--muted);}
+.iconbtn{min-width:44px; min-height:44px; border-radius:12px; background:rgba(245,233,206,.08); border:1px solid rgba(245,233,206,.14); color:var(--cream); font-size:13px; font-weight:700; padding:0 10px;}
+
+/* premium cards */
+.pcard{position:relative; border-radius:16px; padding:14px; margin-top:10px; background:linear-gradient(160deg, rgba(230,184,76,.16), rgba(245,233,206,.05)); border:1px solid rgba(230,184,76,.32);}
+.pcard h4{margin:0 0 4px; font-family:var(--font-serif); font-size:17px; color:var(--cream);}
+.pcard p{margin:0; font-size:13px; color:#d9cfb8; line-height:1.55;}
+.pcard .prow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:10px;}
+
+/* tab bar */
+.tabbar{position:fixed; z-index:40; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr);
+  background:rgba(7,25,23,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid rgba(230,184,76,.2);
+  padding-bottom:env(safe-area-inset-bottom);}
+.tabbar .tb{min-height:62px; padding:6px 2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--muted); font-size:11.5px; font-weight:700;}
+.tabbar .tb b{font-size:21px; line-height:1; font-weight:400; filter:grayscale(.25) brightness(.95)}
+.tabbar .tb[aria-selected="true"]{color:var(--gold-2)}
+.tabbar .tb[aria-selected="true"] b{filter:none}
+.tabbar .tb:active{transform:scale(.96)}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:rgba(2,10,9,.62); backdrop-filter:blur(3px);}
+.sheet{width:100%; max-width:560px; max-height:86vh; display:flex; flex-direction:column; background:#0c2622; border:1px solid var(--line); border-radius:22px 22px 0 0; padding:14px 14px calc(14px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.5);}
+.sheet-h{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;}
+.sheet-h h2{margin:0; font-family:var(--font-serif); font-size:19px; color:var(--cream);}
+.lang-list{overflow-y:auto; -webkit-overflow-scrolling:touch; margin-top:10px; display:flex; flex-direction:column; gap:4px;}
+.lang-item{display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:6px 10px; border-radius:12px; text-align:start; color:var(--text); background:transparent; border:1px solid transparent;}
+.lang-item:hover{background:rgba(245,233,206,.06)}
+.lang-item[aria-current="true"]{background:rgba(230,184,76,.16); border-color:rgba(230,184,76,.55);}
+.lang-item .lf{font-size:20px; flex:none; width:26px; text-align:center;}
+.lang-item .ln{flex:1; min-width:0;}
+.lang-item .ln b{display:block; font-size:15px; font-weight:700; color:var(--cream); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.lang-item .ln small{display:block; font-size:11.5px; color:var(--muted);}
+.lang-item .lc{font-size:11.5px; color:var(--muted); font-weight:700; flex:none;}
+.lang-item .tr{font-size:10.5px; color:var(--gold-2); font-weight:700; margin-inline-start:4px;}
+
+/* toast */
+.toast{position:fixed; z-index:80; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); transform:translate(-50%, 10px); opacity:0; pointer-events:none; background:rgba(245,233,206,.96); color:#2a2014; padding:11px 18px; border-radius:999px; font-weight:700; font-size:13.5px; max-width:88vw; text-align:center; transition:.22s ease; box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.toast.on{opacity:1; transform:translate(-50%, 0);}
+
+/* rtl tweaks */
+[dir="rtl"] .bubble p, [dir="rtl"] .hero-name, [dir="rtl"] .brand h1{letter-spacing:0}
+[dir="rtl"] table.tb td.l, [dir="rtl"] table.tb th{text-align:center}
+
+/* wide screens */
+@media (min-width:720px){
+  #app{max-width:680px; padding-inline:20px}
+  .hero{aspect-ratio:16/11; max-height:520px}
+}
+/* print report */
+#printArea{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff !important; color:#1b140a !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body::before{display:none}
+  #app, .modal, .toast{display:none !important}
+  #printArea{display:block !important; font-family:var(--font-serif); color:#1b140a; font-size:12pt;}
+  #printArea h1{font-size:22pt; margin:0 0 4pt;}
+  #printArea h2{font-size:14pt; margin:16pt 0 6pt; border-bottom:1.5pt solid #b8913f; padding-bottom:3pt;}
+  #printArea table{width:100%; border-collapse:collapse; margin-top:4pt;}
+  #printArea th, #printArea td{border:0.6pt solid #b9a983; padding:5pt 4pt; font-size:10.5pt; text-align:center;}
+  #printArea td.l{text-align:left}
+  #printArea .muted{color:#5c4f3a}
+  #printArea .pr-foot{margin-top:18pt; font-size:9pt; color:#6a5b42;}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="hd">
+    <div class="hd-row1">
+      <div class="brand">
+        <span class="lantern" aria-hidden="true">🏮</span>
+        <h1>달차당</h1>
+      </div>
+      <div class="hd-right">
+        <button class="pill lang-pill" id="langBtn" type="button" aria-haspopup="dialog" aria-label="Language">
+          <span aria-hidden="true">🌐</span><span class="lcount">124</span><span id="langName">한국어</span><span aria-hidden="true" style="opacity:.7">▾</span>
+        </button>
+        <button class="pill coin-pill" id="coinBtn" type="button" aria-label="Coins">
+          <span class="coin-ico" aria-hidden="true">1</span><span id="coinVal">40</span>
+        </button>
+      </div>
+    </div>
+    <div class="hd-row2">
+      <span class="hd-date" id="todayDate"></span>
+      <button class="btn green" id="attendBtn" type="button"><span data-i18n="attend">출석 +5</span></button>
+      <button class="btn red" id="freeBtn" type="button"><span data-i18n="freeToday">오늘 운세 무료</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 1. 찻집 (home) ============ -->
+    <section id="panel-home" class="panel" role="tabpanel" aria-labelledby="tab-home">
+      <div class="hero" id="hero">
+        <img class="hero-img" id="heroImg" src="img/yeonhwa.jpg" alt="연화 선생 — 전통 찻집" width="864" height="1152">
+        <div class="hero-top">
+          <div class="hero-chip">
+            <div class="hero-name"><span id="masterName" data-i18n="master">연화 선생</span><span class="ai-badge" data-i18n="ai">AI</span></div>
+            <div class="hero-info" id="heroInfo"><span data-i18n="specialty">연애·궁합·마음 상담 전문</span><span id="heroAge"></span></div>
+          </div>
+          <button class="press-pill" id="pressBtn" type="button"><span data-i18n="press">눌러봐요</span> 👆</button>
+        </div>
+        <div class="zoom-ctl">
+          <button class="zbtn" id="zIn" type="button" aria-label="Zoom in">＋</button>
+          <button class="zbtn auto" id="zAuto" type="button" aria-pressed="true" data-i18n="auto">자동</button>
+          <button class="zbtn" id="zOut" type="button" aria-label="Zoom out">－</button>
+        </div>
+        <div class="bubble">
+          <p id="greetText" data-i18n="greet1">어서 오세요. 따뜻한 연꽃차 한 잔 하면서, 마음속 그 사람 이야기부터 들어볼까요?</p>
+          <p class="status" id="statusText" data-i18n="status">연꽃 부채를 살랑이며 기다리는 중 · 자동 줌</p>
+        </div>
+      </div>
+
+      <div class="quick-row" role="group" aria-label="Quick fortune">
+        <button class="qbtn" type="button" data-q="today"><b>🔮</b><span data-i18n="qToday">오늘의 운세</span></button>
+        <button class="qbtn" type="button" data-q="compat"><b>💞</b><span data-i18n="qCompat">궁합</span></button>
+        <button class="qbtn" type="button" data-q="love"><b>🌸</b><span data-i18n="qLove">연애운</span></button>
+        <button class="qbtn" type="button" data-q="ask"><b>🍵</b><span data-i18n="qAsk">마음 상담</span></button>
+      </div>
+
+      <div id="quickResult"></div>
+
+      <div class="card" id="profileMini">
+        <h3 style="margin-top:0"><span data-i18n="nameAgeHint">이름과 만 나이를 입력하면 연화 선생이 맞춰 드려요</span></h3>
+        <div class="row">
+          <div class="field grow"><label for="pmName" data-i18n="myName">내 이름</label><input class="input" id="pmName" type="text" autocomplete="off" maxlength="24"></div>
+          <div class="field grow" style="flex:0 1 120px"><label for="pmAge" data-i18n="myAge">만 나이</label><input class="input" id="pmAge" type="number" inputmode="numeric" min="1" max="120"></div>
+          <button class="btn gold sm" id="pmSave" type="button" style="align-self:flex-end;margin-bottom:2px"><span data-i18n="save">저장</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 내 명식 (chart) ============ -->
+    <section id="panel-chart" class="panel hidden" role="tabpanel" aria-labelledby="tab-chart">
+      <form class="card" id="sajuForm" autocomplete="off">
+        <h2 data-i18n="sec_manse">만세력</h2>
+        <div class="row">
+          <div class="field grow"><label for="fName" data-i18n="name">이름</label><input class="input" id="fName" type="text" maxlength="24" data-i18n-ph="name_ph" placeholder="이름 (선택)"></div>
+          <div class="field"><label data-i18n="gender">성별</label>
+            <div class="seg" id="fGender" role="group">
+              <button type="button" data-v="m" aria-pressed="true"><span data-i18n="male">남성</span></button>
+              <button type="button" data-v="f" aria-pressed="false"><span data-i18n="female">여성</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fDate" data-i18n="birth_date">생년월일</label>
+          <div class="row">
+            <div class="seg" id="fCal" role="group">
+              <button type="button" data-v="solar" aria-pressed="true"><span data-i18n="solar">양력</span></button>
+              <button type="button" data-v="lunar" aria-pressed="false"><span data-i18n="lunar">음력</span></button>
+            </div>
+            <input class="input grow" id="fDate" type="date" min="1901-01-01" max="2099-12-31" required style="flex:1 1 170px">
+          </div>
+          <label class="check" id="leapWrap" hidden><input type="checkbox" id="fLeap"><span data-i18n="leap">윤달</span></label>
+        </div>
+        <div class="field">
+          <label for="fTime" data-i18n="birth_time">출생 시간</label>
+          <div class="row">
+            <input class="input grow" id="fTime" type="time" style="flex:1 1 140px">
+            <label class="check"><input type="checkbox" id="fTimeUnknown"><span data-i18n="unknown">시간 모름</span></label>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn red" id="fGo" type="submit"><span data-i18n="btn_saju">사주 보기</span></button>
+        </div>
+      </form>
+
+      <div id="sajuResult"></div>
+
+      <details class="acc" id="histWrap">
+        <summary data-i18n="history_title">내 기록</summary>
+        <div class="acc-body" id="historyList"></div>
+      </details>
+    </section>
+
+    <!-- ============ 3. 번역기 (languages) ============ -->
+    <section id="panel-trans" class="panel hidden" role="tabpanel" aria-labelledby="tab-trans">
+      <div class="card">
+        <h2 data-i18n="transTitle">세계의 언어로 달차당</h2>
+        <p class="muted small" data-i18n="transNote">48개 언어는 직접 번역했고, 나머지 76개 언어는 영어로 표시됩니다.</p>
+        <div class="actions">
+          <button class="btn gold" id="transPick" type="button">🌐 <span data-i18n="chooseLang">언어 선택</span></button>
+        </div>
+        <div class="field"><label data-i18n="language">언어</label>
+          <div class="row" id="curLangRow"></div>
+        </div>
+      </div>
+      <div class="card" id="transSample"></div>
+      <div class="card">
+        <h3 data-i18n="tab_saju">사주</h3>
+        <div class="chips" id="transTabs"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 코인 지갑 (wallet) ============ -->
+    <section id="panel-wallet" class="panel hidden" role="tabpanel" aria-labelledby="tab-wallet">
+      <div class="card">
+        <h2 data-i18n="walletTitle">코인 지갑</h2>
+        <div class="ring-wrap">
+          <div class="ring" style="width:92px;height:92px">
+            <svg viewBox="0 0 112 112" aria-hidden="true" style="width:92px;height:92px"><circle cx="56" cy="56" r="46" fill="none" stroke="rgba(245,233,206,.14)" stroke-width="10"/><circle cx="56" cy="56" r="46" fill="none" stroke="#E6B84C" stroke-width="10" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+            <div class="val"><b id="walletCoin">40</b><span data-i18n="coin">코인</span></div>
+          </div>
+          <div class="grow">
+            <div class="chip gold" id="streakChip" style="margin-bottom:8px"></div>
+            <p class="muted small" data-i18n="walletNote" style="margin:0"></p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0" data-i18n="attendLog">출석 기록</h3>
+        <div class="chips" id="attendLog"></div>
+      </div>
+      <div class="card" id="premiumCard">
+        <h2 data-i18n="premium_title">프리미엄 풀이</h2>
+        <div class="chip gold" style="margin-bottom:4px" data-i18n="premium_badge">무료 미리보기 · 출시 준비 중</div>
+        <div id="premiumList"></div>
+        <p class="muted small" data-i18n="premium_note" style="margin-top:12px"></p>
+      </div>
+      <div class="card" id="teaserCard"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button class="tb" type="button" role="tab" id="tab-home" data-tab="home" aria-selected="true"><b>🏮</b><span data-i18n="home">찻집</span></button>
+    <button class="tb" type="button" role="tab" id="tab-chart" data-tab="chart" aria-selected="false"><b>📜</b><span data-i18n="chart">내 명식</span></button>
+    <button class="tb" type="button" role="tab" id="tab-trans" data-tab="trans" aria-selected="false"><b>🌐</b><span data-i18n="trans">번역기</span></button>
+    <button class="tb" type="button" role="tab" id="tab-wallet" data-tab="wallet" aria-selected="false"><b>🪙</b><span data-i18n="wallet">코인 지갑</span></button>
+  </nav>
+</div>
+
+<div class="modal hidden" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+  <div class="sheet" id="langSheet">
+    <div class="sheet-h">
+      <h2 id="langModalTitle" data-i18n="chooseLang">언어 선택</h2>
+      <button class="iconbtn" id="langClose" type="button"><span data-i18n="close">닫기</span></button>
+    </div>
+    <input class="input" id="langSearch" type="search" data-i18n-ph="search_lang" placeholder="언어 검색" autocomplete="off">
+    <div class="lang-list" id="langList" role="listbox"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script src="locales.js"></script>
+<script>
+/* ================= SAJU ENGINE (pure functions, testable) ================= */
+var SJ = (function () {
+  var STEMS_H = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  var BRANCHES_H = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var STEMS_KR = ["갑","을","병","정","무","기","경","신","임","계"];
+  var BRANCHES_KR = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  var STEMS_RO = ["Gap","Eul","Byeong","Jeong","Mu","Gi","Gyeong","Sin","Im","Gye"];
+  var BRANCHES_RO = ["Ja","Chuk","In","Myo","Jin","Sa","O","Mi","Sin","Yu","Sul","Hae"];
+  var STEM_EL = [0,0,1,1,2,2,3,3,4,4];
+  var BRANCH_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+  var HIDDEN = [[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+  var STAGE_START = [11,6,2,9,2,9,5,0,8,3];
+  var TERM_KR = ["소한","대한","입춘","우수","경칩","춘분","청명","곡우","입하","소만","망종","하지","소서","대서","입추","처서","백로","추분","한로","상강","입동","소설","대설","동지"];
+  var TERM_H = ["小寒","大寒","立春","雨水","驚蟄","春分","清明","穀雨","立夏","小滿","芒種","夏至","小暑","大暑","立秋","處暑","白露","秋分","寒露","霜降","立冬","小雪","大雪","冬至"];
+
+  // lunar calendar table, 1900..2100 (standard 20-bit year encoding)
+  var LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+    0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06aa0,0x1a6c4,0x0aae0,
+    0x092e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+    0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+    0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+    0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+    0x0d520
+  ];
+
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function jdnOf(y, m, d) {
+    var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+    return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+  }
+  function jdFromMs(ms) { return ms / 86400000 + 2440587.5; }
+  function msFromJD(jd) { return (jd - 2440587.5) * 86400000; }
+
+  // Apparent solar longitude in degrees (0..360), Meeus low-precision
+  function solarLongitude(jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var Mr = M * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mr)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * Mr) + 0.000289 * Math.sin(3 * Mr);
+    var omega = 125.04 - 1934.136 * T;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+    return mod(lam, 360);
+  }
+
+  // 24 solar term index for a given longitude (0 = 소한 at 285°, 2 = 입춘 at 315° ...)
+  function termIndexAt(lam) { return Math.floor(mod(lam - 285, 360) / 15); }
+
+  // Four pillars for a civil date/time (in the device's timezone)
+  function pillars(y, m, d, h, mi, hasTime, tzOffsetMin) {
+    var msUTC;
+    if (typeof tzOffsetMin === "number") msUTC = Date.UTC(y, m - 1, d, h || 0, mi || 0) - tzOffsetMin * 60000;
+    else msUTC = new Date(y, m - 1, d, h || 0, mi || 0, 0).getTime();
+    var jd = jdFromMs(msUTC);
+    var lam = solarLongitude(jd);
+    var sy = y;
+    if (m < 2) sy = y - 1; else if (m === 2 && lam < 315) sy = y - 1;
+    var ys = mod(sy - 4, 10), yb = mod(sy - 4, 12);
+    var mo = Math.floor(mod(lam - 315, 360) / 30);
+    var mb = (2 + mo) % 12;
+    var ms = (mod(ys, 5) * 2 + 2 + mo) % 10;
+    var jdn = jdnOf(y, m, d);
+    var didx = mod(jdn + 49, 60);
+    var ds = didx % 10, db = didx % 12;
+    var hp = null;
+    if (hasTime) {
+      var hb = Math.floor(mod((h || 0) + 1, 24) / 2);
+      var hs = (mod(ds, 5) * 2 + hb) % 10;
+      hp = { s: hs, b: hb };
+    }
+    return { y: { s: ys, b: yb }, m: { s: ms, b: mb }, d: { s: ds, b: db }, h: hp, lam: lam, solarYear: sy, jd: jd, monthIndex: mo };
+  }
+
+  function tenGod(dayStem, otherStem) {
+    var de = Math.floor(dayStem / 2), oe = Math.floor(otherStem / 2);
+    var same = (dayStem % 2) === (otherStem % 2);
+    if (oe === de) return same ? 0 : 1;
+    if (oe === (de + 1) % 5) return same ? 2 : 3;
+    if (oe === (de + 2) % 5) return same ? 4 : 5;
+    if (oe === (de + 3) % 5) return same ? 6 : 7;
+    return same ? 8 : 9;
+  }
+
+  function lifeStage(dayStem, branch) {
+    var start = STAGE_START[dayStem];
+    return dayStem % 2 === 0 ? mod(branch - start, 12) : mod(start - branch, 12);
+  }
+
+  function lunarYearDays(y) {
+    var info = LUNAR_INFO[y - 1900], sum = 348;
+    for (var i = 0x8000; i > 0x8; i >>= 1) if (info & i) sum += 1;
+    return sum + lunarLeapDays(y);
+  }
+  function lunarLeapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
+  function lunarLeapDays(y) { if (lunarLeapMonth(y)) return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29; return 0; }
+  function lunarMonthDays(y, m) { return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29; }
+
+  function solarToLunar(y, m, d) {
+    if (y < 1901 || y > 2100) return null;
+    var base = Date.UTC(1900, 0, 31);
+    var offset = Math.floor((Date.UTC(y, m - 1, d) - base) / 86400000);
+    if (offset < 0) return null;
+    var ly = 1900, days;
+    for (; ly <= 2100; ly++) {
+      days = lunarYearDays(ly);
+      if (offset < days) break;
+      offset -= days;
+    }
+    if (ly > 2100) return null;
+    var leap = lunarLeapMonth(ly);
+    var isLeap = false, lm = 1;
+    for (lm = 1; lm <= 12; lm++) {
+      var md = lunarMonthDays(ly, lm);
+      if (offset < md) break;
+      offset -= md;
+      if (leap === lm) {
+        var ld = lunarLeapDays(ly);
+        if (offset < ld) { isLeap = true; break; }
+        offset -= ld;
+      }
+    }
+    return { y: ly, m: lm, d: offset + 1, leap: isLeap, leapMonth: leap };
+  }
+
+  function lunarToSolar(ly, lm, ld, isLeap) {
+    if (ly < 1900 || ly > 2100) return null;
+    var leap = lunarLeapMonth(ly);
+    if (isLeap && leap !== lm) return null;
+    var maxd = isLeap ? lunarLeapDays(ly) : lunarMonthDays(ly, lm);
+    if (ld < 1 || ld > maxd) return null;
+    var days = 0, i;
+    for (i = 1900; i < ly; i++) days += lunarYearDays(i);
+    for (i = 1; i < lm; i++) days += lunarMonthDays(ly, i);
+    if (isLeap) days += lunarMonthDays(ly, lm);
+    else if (leap && leap < lm) days += lunarLeapDays(ly);
+    days += ld - 1;
+    var dt = new Date(Date.UTC(1900, 0, 31) + days * 86400000);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  // Current solar term containing jd (index 0..23 and the approximate start jd)
+  function currentTerm(jd) {
+    var lam = solarLongitude(jd);
+    var idx = termIndexAt(lam);
+    var back = 0.25;
+    for (; back < 20; back += 0.25) {
+      var l = solarLongitude(jd - back);
+      if (termIndexAt(l) !== idx) break;
+    }
+    var lo = jd - back, hi = jd - back + 0.25;
+    for (var i = 0; i < 30; i++) {
+      var mid = (lo + hi) / 2;
+      if (termIndexAt(solarLongitude(mid)) === idx) hi = mid; else lo = mid;
+    }
+    return { idx: idx, startJd: hi };
+  }
+
+  // All 24 solar terms whose local date falls in `year`
+  function termsInYear(year) {
+    var res = [];
+    var step = 0.5 * 86400000;
+    var t0 = Date.UTC(year - 1, 11, 25), t1 = Date.UTC(year + 1, 0, 6);
+    var prevT = t0, prevLam = solarLongitude(jdFromMs(t0));
+    for (var t = t0 + step; t <= t1; t += step) {
+      var lam = solarLongitude(jdFromMs(t));
+      if (Math.floor(prevLam / 15) !== Math.floor(lam / 15)) {
+        var target = ((Math.floor(prevLam / 15) + 1) * 15) % 360;
+        var lo = prevT, hi = t;
+        for (var k = 0; k < 36; k++) {
+          var mid = (lo + hi) / 2;
+          var g = mod(solarLongitude(jdFromMs(mid)) - target + 360, 360);
+          if (g < 180) hi = mid; else lo = mid;
+        }
+        var dt = new Date(hi);
+        if (dt.getFullYear() === year) res.push({ idx: mod((target - 285) / 15, 24), ms: hi });
+      }
+      prevT = t; prevLam = lam;
+    }
+    res.sort(function (a, b) { return a.ms - b.ms; });
+    return res;
+  }
+
+  // Full chart analysis
+  function analyze(p, gender) {
+    var list = [];
+    function add(pillar, kind, slot) {
+      if (!pillar) return;
+      list.push({ slot: slot, kind: "stem", idx: pillar.s, el: STEM_EL[pillar.s], yang: pillar.s % 2 === 0 });
+      list.push({ slot: slot, kind: "branch", idx: pillar.b, el: BRANCH_EL[pillar.b], yang: pillar.b % 2 === 0 });
+    }
+    add(p.y, "y", 0); add(p.m, "m", 1); add(p.d, "d", 2); add(p.h, "h", 3);
+    var counts = [0, 0, 0, 0, 0], yangN = 0, yinN = 0;
+    for (var i = 0; i < list.length; i++) { counts[list[i].el]++; if (list[i].yang) yangN++; else yinN++; }
+    var ds = p.d.s, de = STEM_EL[ds];
+    var producing = (de + 4) % 5, produced = (de + 1) % 5, controlled = (de + 2) % 5, controller = (de + 3) % 5;
+    var support = 0, total = 0;
+    for (var j = 0; j < list.length; j++) {
+      var w = (list[j].slot === 1 && list[j].kind === "branch") ? 2 : 1; // month branch has extra weight
+      total += w;
+      if (list[j].el === de || list[j].el === producing) support += w;
+    }
+    var ratio = Math.round(support / total * 100);
+    var strong = ratio >= 50;
+    var yong;
+    if (strong) {
+      var cands = [produced, controlled, controller];
+      yong = cands[0];
+      for (var c = 1; c < cands.length; c++) if (counts[cands[c]] < counts[yong]) yong = cands[c];
+    } else {
+      yong = producing;
+    }
+    var hui = (yong + 4) % 5;
+    // daeun
+    var yangYear = p.y.s % 2 === 0;
+    var forward = (yangYear && gender === "m") || (!yangYear && gender === "f");
+    var within = mod(p.lam - 315, 360) % 30;
+    var deg = forward ? (30 - within) : within;
+    var days = deg / 0.9856;
+    var startAge = Math.round(days / 3);
+    if (startAge < 1) startAge = 1;
+    if (startAge > 10) startAge = 10;
+    var steps = [], dir = forward ? 1 : -1;
+    for (var k = 1; k <= 8; k++) {
+      steps.push({
+        from: startAge + 10 * (k - 1), to: startAge + 10 * k - 1,
+        s: mod(p.m.s + dir * k, 10), b: mod(p.m.b + dir * k, 12)
+      });
+    }
+    var term = currentTerm(p.jd);
+    return {
+      chars: list, counts: counts, yangN: yangN, yinN: yinN, support: support, total: total, ratio: ratio,
+      strong: strong, yong: yong, hui: hui,
+      forward: forward, startAge: startAge, daeun: steps,
+      termIdx: term.idx, termStartMs: msFromJD(term.startJd),
+      dayEl: de, producing: producing, produced: produced, controlled: controlled, controller: controller
+    };
+  }
+
+  return {
+    STEMS_H: STEMS_H, BRANCHES_H: BRANCHES_H, STEMS_KR: STEMS_KR, BRANCHES_KR: BRANCHES_KR,
+    STEMS_RO: STEMS_RO, BRANCHES_RO: BRANCHES_RO, STEM_EL: STEM_EL, BRANCH_EL: BRANCH_EL, HIDDEN: HIDDEN,
+    TERM_KR: TERM_KR, TERM_H: TERM_H, mod: mod, pillars: pillars, solarLongitude: solarLongitude,
+    tenGod: tenGod, lifeStage: lifeStage, solarToLunar: solarToLunar, lunarToSolar: lunarToSolar,
+    lunarLeapMonth: lunarLeapMonth, lunarMonthDays: lunarMonthDays, lunarLeapDays: lunarLeapDays,
+    currentTerm: currentTerm, termsInYear: termsInYear, analyze: analyze
+  };
+})();
+window.SJ = SJ;
+
+/* ================= APP ================= */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LS = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} },
+    keys: function () { var a = []; try { for (var i = 0; i < localStorage.length; i++) a.push(localStorage.key(i)); } catch (e) {} return a; }
+  };
+  var S = {
+    lang: "ko", tab: "home", coin: 40, attend: [], profile: null, chart: null, compat: null,
+    zoom: 1.06, autoZoom: true, greetIdx: 0, quick: null, zoomTimer: null
+  };
+  var EL_COLOR = ["#7db98d", "#e2796a", "#d3ab6b", "#e6e0d2", "#7ea6d8"];
+  var EL_KEY = ["wood", "fire", "earth", "metal", "water"];
+  var EL_CLS = ["wood", "fire", "earth", "metal", "water"];
+
+  function t(k) { return I18N.t(S.lang, k); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c]; }); }
+  function intlLocale() {
+    var m = { "tl": "fil", "no": "nb", "zh-TW": "zh-Hant-TW", "he": "he", "uz": "uz-Latn" };
+    return m[S.lang] || S.lang;
+  }
+  function fmtDate(d, opt) {
+    try { return new Intl.DateTimeFormat(intlLocale(), opt).format(d); } catch (e) { try { return new Intl.DateTimeFormat("en-US", opt).format(d); } catch (e2) { return d.toISOString().slice(0, 10); } }
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function todayKey() { return ymd(new Date()); }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0; }
+    return h >>> 0;
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("#toast"); el.textContent = msg; el.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("on"); }, 2600);
+  }
+
+  function isRtl() { return I18N.isRtl(S.lang); }
+  function stemLabel(i) { return S.lang === "ko" ? SJ.STEMS_KR[i] : SJ.STEMS_RO[i]; }
+  function branchLabel(i) { return S.lang === "ko" ? SJ.BRANCHES_KR[i] : SJ.BRANCHES_RO[i]; }
+  function splitList(key) { var v = t(key) || ""; return v.split(","); }
+
+  // ---------- storage ----------
+  function loadStorage() {
+    var l = LS.get("sj:lang");
+    S.lang = (l && I18N.meta[l]) ? l : I18N.detect();
+    var c = LS.get("sj:coins");
+    S.coin = (c != null && c !== "" && !isNaN(+c)) ? +c : 40;
+    try { S.attend = JSON.parse(LS.get("sj:attend") || "[]"); } catch (e) { S.attend = []; }
+    if (!Array.isArray(S.attend)) S.attend = [];
+    try { S.profile = JSON.parse(LS.get("sj:profile") || "null"); } catch (e) { S.profile = null; }
+  }
+
+  // ---------- header ----------
+  function renderHeader() {
+    var now = new Date();
+    var loc = intlLocale();
+    var dateStr;
+    try {
+      dateStr = new Intl.DateTimeFormat(loc, { month: "long", day: "numeric", weekday: "long" }).format(now);
+    } catch (e) { dateStr = fmtDate(now, { year: "numeric", month: "short", day: "numeric" }); }
+    $("#todayDate").textContent = dateStr;
+    $("#langName").textContent = I18N.meta[S.lang] ? I18N.meta[S.lang].native : S.lang;
+    $("#coinVal").textContent = String(S.coin);
+    var done = S.attend.indexOf(todayKey()) >= 0;
+    var ab = $("#attendBtn");
+    ab.disabled = done;
+    ab.innerHTML = '<span>' + esc(done ? t("attendDone") : t("attend")) + '</span>';
+    $("#freeBtn").innerHTML = '<span>' + esc(t("freeToday")) + '</span>';
+    $("#heroAge").textContent = heroAgeText();
+  }
+  function heroAgeText() {
+    if (!S.profile) return "";
+    var parts = [];
+    if (S.profile.name) parts.push(S.profile.name);
+    var age = calcAge(S.profile);
+    if (age != null) parts.push(t("ageTpl").replace("{n}", age));
+    return parts.length ? " · " + parts.join(" ") : "";
+  }
+  function calcAge(p) {
+    if (!p || !p.date) return null;
+    var a = p.date.split("-");
+    if (a.length !== 3) return null;
+    var by = +a[0], bm = +a[1], bd = +a[2];
+    if (p.cal === "lunar") { var s = SJ.lunarToSolar(by, bm, bd, !!p.leap); if (s) { by = s.y; bm = s.m; bd = s.d; } }
+    var now = new Date();
+    var age = now.getFullYear() - by;
+    if (now.getMonth() + 1 < bm || (now.getMonth() + 1 === bm && now.getDate() < bd)) age--;
+    return age >= 0 && age < 130 ? age : null;
+  }
+
+  // ---------- language ----------
+  function applyLang() {
+    var html = document.documentElement;
+    html.lang = S.lang;
+    html.dir = isRtl() ? "rtl" : "ltr";
+    $$("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-ph]").forEach(function (el) { el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+    $("#langModalTitle").textContent = t("chooseLang");
+    $("#langClose").textContent = t("close");
+    $("#langSearch").placeholder = t("search_lang");
+    renderHeader();
+    renderHomeDynamic();
+    renderTrans();
+    renderWallet();
+    renderHistory();
+    renderQuick();
+    if (S.chart) renderSajuResult();
+  }
+  function setLang(code) {
+    if (!I18N.meta[code]) return;
+    S.lang = code; LS.set("sj:lang", code);
+    applyLang();
+    if (!$("#langModal").classList.contains("hidden")) renderLangList($("#langSearch").value);
+    if (S.quick === "compat" || S.quick === "today" || S.quick === "love" || S.quick === "ask") renderQuick();
+  }
+  function renderLangList(q) {
+    q = (q || "").trim().toLowerCase();
+    var list = $("#langList");
+    var rows = I18N.catalog.filter(function (L) {
+      if (!q) return true;
+      return L[0].toLowerCase().indexOf(q) >= 0 || L[1].toLowerCase().indexOf(q) >= 0 || L[2].toLowerCase().indexOf(q) >= 0;
+    });
+    var html = "";
+    for (var i = 0; i < rows.length; i++) {
+      var L = rows[i];
+      html += '<button class="lang-item" type="button" role="option" data-code="' + esc(L[0]) + '" aria-current="' + (L[0] === S.lang ? "true" : "false") + '">' +
+        '<span class="lf" aria-hidden="true">' + L[4] + '</span>' +
+        '<span class="ln"><b>' + esc(L[1]) + '</b><small>' + esc(L[2]) + '</small></span>' +
+        '<span class="lc">' + esc(L[0]) + (L[3] === "rtl" ? ' <span class="tr">RTL</span>' : '') + '</span></button>';
+    }
+    list.innerHTML = html || '<p class="muted small" style="padding:12px">—</p>';
+  }
+  function openLangModal() {
+    $("#langModal").classList.remove("hidden");
+    $("#langSearch").value = "";
+    renderLangList("");
+    setTimeout(function () { try { $("#langSearch").focus(); } catch (e) {} }, 60);
+  }
+  function closeLangModal() { $("#langModal").classList.add("hidden"); }
+
+  // ---------- tabs ----------
+  function switchTab(tab) {
+    S.tab = tab;
+    var panels = { home: "panel-home", chart: "panel-chart", trans: "panel-trans", wallet: "panel-wallet" };
+    for (var k in panels) $("#" + panels[k]).classList.toggle("hidden", k !== tab);
+    $$(".tabbar .tb").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === tab ? "true" : "false"); });
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+
+  // ---------- home ----------
+  function renderHomeDynamic() {
+    $("#greetText").textContent = t("greet" + (S.greetIdx + 1));
+    $("#statusText").textContent = S.autoZoom ? t("status") : t("auto") + "";
+    $("#heroInfo").firstElementChild.textContent = t("specialty");
+    $("#heroAge").textContent = heroAgeText();
+    var pm = $("#pmName"), pa = $("#pmAge");
+    if (S.profile) {
+      if (S.profile.name && pm.value === "") pm.value = S.profile.name;
+      var age = calcAge(S.profile);
+      if (age != null && pa.value === "") pa.value = age;
+    }
+    $$(".qbtn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-q") === S.quick ? "true" : "false"); });
+  }
+  function setZoom(z) {
+    S.zoom = clamp(z, 1, 2);
+    var img = $("#heroImg");
+    if (img) img.style.setProperty("--z", S.zoom.toFixed(3));
+  }
+  function startAutoZoom() {
+    if (S.zoomTimer) clearInterval(S.zoomTimer);
+    var dir = 1, cur = S.zoom;
+    S.zoomTimer = setInterval(function () {
+      if (!S.autoZoom || S.tab !== "home") return;
+      cur += 0.0022 * dir;
+      if (cur > 1.18) dir = -1; else if (cur < 1.04) dir = 1;
+      var img = $("#heroImg");
+      if (img) img.style.setProperty("--z", cur.toFixed(3));
+    }, 50);
+  }
+
+  // ---------- translator panel ----------
+  function renderTrans() {
+    var meta = I18N.meta[S.lang] || { native: S.lang, en: S.lang, dir: "ltr" };
+    var row = $("#curLangRow");
+    row.innerHTML = '<span class="chip gold">' + esc(meta.native) + ' · ' + esc(S.lang) + '</span>' +
+      '<span class="muted small">' + esc(meta.en) + (meta.dir === "rtl" ? ' · RTL' : '') + '</span>';
+    var st = I18N.stats();
+    var sample = $("#transSample");
+    sample.innerHTML = '<h2>' + esc(t("hello")) + ' · 달차당</h2>' +
+      '<p style="font-family:var(--font-serif); font-weight:700; font-size:17px; line-height:1.6; margin:6px 0 10px; color:var(--cream)">' + esc(t("greet1")) + '</p>' +
+      '<div class="chips">' +
+        '<span class="chip">' + esc(t("tab_saju")) + '</span>' +
+        '<span class="chip">' + esc(t("tab_today")) + '</span>' +
+        '<span class="chip">' + esc(t("tab_compat")) + '</span>' +
+        '<span class="chip">' + esc(t("day_master")) + '</span>' +
+        '<span class="chip">' + esc(t("premium_title")) + '</span>' +
+      '</div>' +
+      '<p class="muted small" style="margin:12px 0 0">' + st.total + ' · ' + st.translated + ' / ' + st.total + ' (' + st.coreOnly + '+' + st.full + ') · ' + st.fallbackOnly + ' → EN</p>';
+    var tabs = $("#transTabs");
+    tabs.innerHTML = [["wood", t("wood")], ["fire", t("fire")], ["earth", t("earth")], ["metal", t("metal")], ["water", t("water")]].map(function (x) {
+      return '<span class="chip"><span class="dot" style="background:' + EL_COLOR[EL_KEY.indexOf(x[0])] + '"></span>' + esc(x[1]) + '</span>';
+    }).join("") + '<span class="chip">' + esc(t("day_master")) + ' · ' + esc(t("strength")) + ' · ' + esc(t("advice")) + '</span>';
+  }
+
+  // ---------- coins & attendance ----------
+  function attendClick() {
+    var k = todayKey();
+    if (S.attend.indexOf(k) >= 0) { toast(t("attendDone")); return; }
+    S.attend.push(k);
+    S.attend.sort();
+    S.coin += 5;
+    LS.set("sj:attend", JSON.stringify(S.attend));
+    LS.set("sj:coins", String(S.coin));
+    renderHeader(); renderWallet();
+    toast("+" + 5 + " · " + t("coin"));
+  }
+  function streakCount() {
+    if (!S.attend.length) return 0;
+    var set = {}; S.attend.forEach(function (d) { set[d] = 1; });
+    var d = new Date(), n = 0;
+    if (!set[ymd(d)]) d.setDate(d.getDate() - 1);
+    while (set[ymd(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function renderWallet() {
+    $("#walletCoin").textContent = String(S.coin);
+    var st = streakCount();
+    $("#streakChip").textContent = st > 0 ? t("attendStreak").replace("{n}", st) : t("noLog");
+    var log = $("#attendLog");
+    var days = S.attend.slice().sort().reverse().slice(0, 14);
+    if (!days.length) log.innerHTML = '<span class="muted small">' + esc(t("noLog")) + '</span>';
+    else log.innerHTML = days.map(function (d) {
+      var isToday = d === todayKey();
+      return '<span class="chip' + (isToday ? ' gold' : '') + '">' + esc(d.slice(5)) + '</span>';
+    }).join("");
+    var list = $("#premiumList");
+    var html = "";
+    for (var i = 0; i < 3; i++) {
+      html += '<div class="pcard"><h4>' + esc(t("pr" + i + "t")) + '</h4><p>' + esc(t("pr" + i + "d")) + '</p>' +
+        '<div class="prow"><span class="chip gold">' + esc(t("preview")) + '</span>' +
+        '<button class="btn gold sm" type="button" data-buy="' + i + '">' + esc(t("premium_cta")) + '</button></div></div>';
+    }
+    list.innerHTML = html;
+    renderTeaser();
+  }
+  function renderTeaser() {
+    var el = $("#teaserCard");
+    if (!S.profile) { el.innerHTML = '<p class="muted small" style="margin:0">' + esc(t("no_profile")) + '</p>'; return; }
+    var p = profilePillars(S.profile);
+    if (!p) { el.innerHTML = ""; return; }
+    var an = SJ.analyze(p, S.profile.gender || "m");
+    var age = calcAge(S.profile) || 0;
+    var cur = null;
+    for (var i = 0; i < an.daeun.length; i++) if (age >= an.daeun[i].from && age <= an.daeun[i].to) cur = an.daeun[i];
+    var line = cur ? (SJ.STEMS_H[cur.s] + SJ.BRANCHES_H[cur.b] + ' · ' + cur.from + '–' + cur.to) : (an.daeun[0].from + '–' + an.daeun[0].to + ' · ' + SJ.STEMS_H[an.daeun[0].s] + SJ.BRANCHES_H[an.daeun[0].b]);
+    el.innerHTML = '<h3 style="margin-top:0">' + esc(t("lbl_daeun")) + '</h3>' +
+      '<div class="chips"><span class="chip gold">' + esc(line) + '</span>' +
+      '<span class="chip"><span class="dot" style="background:' + EL_COLOR[an.yong] + '"></span>' + esc(t("lbl_yongsin")) + ' ' + esc(t(EL_KEY[an.yong])) + '</span></div>';
+  }
+
+  // ---------- history ----------
+  function saveHist(item) {
+    var key = "sj:h:" + item.ts + "_" + item.type + "_" + Math.floor(Math.random() * 1e4);
+    try { LS.set(key, JSON.stringify(item)); } catch (e) {}
+  }
+  function loadHist() {
+    var out = [];
+    LS.keys().forEach(function (k) {
+      if (k && k.indexOf("sj:h:") === 0) {
+        try { var o = JSON.parse(LS.get(k)); if (o && o.ts) { o._k = k; out.push(o); } } catch (e) {}
+      }
+    });
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out;
+  }
+  function renderHistory() {
+    var list = $("#historyList");
+    if (!list) return;
+    var items = loadHist();
+    if (!items.length) { list.innerHTML = '<p class="muted small" style="margin:4px 0">' + esc(t("history_empty")) + '</p>'; return; }
+    list.innerHTML = items.slice(0, 30).map(function (it) {
+      var title = it.type === "compat" ? ((it.a && it.a.name ? it.a.name : t("compat_a")) + " ♥ " + (it.b && it.b.name ? it.b.name : t("compat_b"))) : (it.name || t("tab_saju"));
+      var sub = it.type === "compat" ? (t("compat_score") + " " + it.score) : (it.summary || "");
+      var d = new Date(it.ts);
+      var ds = fmtDate(d, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+      return '<div class="hitem"><div class="hi-main"><div class="hi-t">' + esc(title) + '</div><div class="hi-s">' + esc(sub) + ' · ' + esc(ds) + '</div></div>' +
+        '<button class="iconbtn" type="button" data-hview="' + esc(it._k) + '">' + esc(t("view")) + '</button>' +
+        '<button class="iconbtn" type="button" data-hdel="' + esc(it._k) + '" aria-label="' + esc(t("delete")) + '">✕</button></div>';
+    }).join("");
+  }
+
+  // ---------- chart (만세력 + 명리학) ----------
+  function pressed(seg) { var b = $(seg + ' [aria-pressed="true"]'); return b ? b.getAttribute('data-v') : null; }
+  function profilePillars(p) {
+    if (!p || !p.date) return null;
+    var a = p.date.split('-');
+    if (a.length !== 3) return null;
+    var y = +a[0], m = +a[1], d = +a[2];
+    var solar = { y: y, m: m, d: d }, lunar = null;
+    if (p.cal === 'lunar') {
+      solar = SJ.lunarToSolar(y, m, d, !!p.leap);
+      if (!solar) return null;
+      lunar = { y: y, m: m, d: d, leap: !!p.leap, leapMonth: SJ.lunarLeapMonth(y) };
+    } else {
+      lunar = SJ.solarToLunar(y, m, d);
+    }
+    var h = 12, mi = 0, hasTime = !p.unknown && !!p.time;
+    if (hasTime) { var tp = p.time.split(':'); h = +tp[0]; mi = +tp[1]; }
+    var pl = SJ.pillars(solar.y, solar.m, solar.d, h, mi, hasTime);
+    pl.solar = solar; pl.lunar = lunar; pl.hasTime = hasTime; pl.timeStr = hasTime ? (pad2(h) + ':' + pad2(mi)) : '';
+    return pl;
+  }
+  function makeChart(profile) {
+    var p = profilePillars(profile);
+    if (!p) return null;
+    var an = SJ.analyze(p, profile.gender || 'm');
+    return { profile: profile, p: p, an: an };
+  }
+  function birthLine(c) {
+    var p = c.p, pr = c.profile;
+    var out = [];
+    var sd = p.solar.y + '-' + pad2(p.solar.m) + '-' + pad2(p.solar.d);
+    var ld = p.lunar ? (p.lunar.y + '-' + pad2(p.lunar.m) + '-' + pad2(p.lunar.d) + (p.lunar.leap ? ' (' + t('leap') + ')' : '')) : '—';
+    out.push(t('solar') + ' ' + sd + (p.hasTime ? ' ' + p.timeStr : ''));
+    out.push(t('lunar') + ' ' + ld);
+    out.push(t('lbl_jeolgi') + ': ' + SJ.TERM_KR[c.an.termIdx] + '(' + SJ.TERM_H[c.an.termIdx] + ')');
+    return out.join(' · ');
+  }
+  function elSpan(el) { return '<span class="el el-' + EL_CLS[el] + '">' + esc(t(EL_KEY[el])) + '</span>'; }
+  function pillarHTML(pl, labelKey, slotIdx, dayStem, an, isDay) {
+    if (!pl) {
+      return '<div class="pillar"><div class="pl">' + esc(t(labelKey)) + '</div><span class="hz muted">—</span><div class="tg muted">·</div></div>';
+    }
+    var se = SJ.STEM_EL[pl.s], be = SJ.BRANCH_EL[pl.b];
+    var tgStem = slotIdx === 2 ? t('day_master') : t('tg' + SJ.tenGod(dayStem, pl.s));
+    var hid = SJ.HIDDEN[pl.b];
+    var mainHid = hid[0];
+    var tgBranch = t('tg' + SJ.tenGod(dayStem, mainHid));
+    var hidTxt = hid.map(function (x) { return SJ.STEMS_H[x]; }).join(' ');
+    return '<div class="pillar' + (isDay ? ' day' : '') + '">' +
+      '<div class="pl">' + esc(t(labelKey)) + '</div>' +
+      '<span class="hz el-' + EL_CLS[se] + '">' + SJ.STEMS_H[pl.s] + '</span><span class="ro">' + esc(stemLabel(pl.s)) + '</span>' +
+      '<div class="tg">' + esc(tgStem) + '</div>' +
+      '<div class="div"></div>' +
+      '<span class="hz el-' + EL_CLS[be] + '">' + SJ.BRANCHES_H[pl.b] + '</span><span class="ro">' + esc(branchLabel(pl.b)) + '</span>' +
+      '<div class="tg">' + esc(tgBranch) + '</div>' +
+      '<div class="hid" title="' + esc(t('lbl_jijanggan')) + '">' + hidTxt + '</div>' +
+      '<div class="st">' + esc(t('st' + SJ.lifeStage(dayStem, pl.b))) + '</div>' +
+      elSpan(se) + ' ' + elSpan(be) +
+      '</div>';
+  }
+  function meterRow(label, val, max, color, right) {
+    var w = max > 0 ? Math.round(val / max * 100) : 0;
+    return '<div class="elrow"><span>' + label + '</span><div class="bar-bg"><div class="bar-fill" style="width:' + w + '%;background:' + color + '"></div></div><span class="cnt">' + right + '</span></div>';
+  }
+  function renderSajuResult() {
+    var host = $("#sajuResult");
+    if (!S.chart) { host.innerHTML = ""; return; }
+    var c = S.chart, p = c.p, an = c.an, pr = c.profile;
+    var totalChars = an.chars.length;
+    var html = '<div class="card">';
+    html += '<h2>' + esc(pr.name ? pr.name : t('sec_manse')) + '</h2>';
+    html += '<p class="birthline">' + esc(birthLine(c)) + '</p>';
+    html += '<h3>' + esc(t('lbl_wonguk')) + '</h3>';
+    html += '<div class="pillars">' +
+      pillarHTML(p.y, 'p_year', 0, p.d.s, an, false) +
+      pillarHTML(p.m, 'p_month', 1, p.d.s, an, false) +
+      pillarHTML(p.d, 'p_day', 2, p.d.s, an, true) +
+      pillarHTML(p.h, 'p_hour', 3, p.d.s, an, false) + '</div>';
+    // elements
+    html += '<h3>' + esc(t('lbl_balance')) + ' · ' + esc(t('lbl_sipsin')) + ' 5 = ' + esc(t('elem_title')) + '</h3>';
+    for (var e = 0; e < 5; e++) {
+      var cnt = an.counts[e], pct = totalChars ? Math.round(cnt / totalChars * 100) : 0;
+      html += meterRow('<span class="el-' + EL_CLS[e] + '">' + esc(t(EL_KEY[e])) + '</span>', cnt, totalChars, EL_COLOR[e], cnt + ' · ' + pct + '%');
+    }
+    html += '<div class="chips" style="margin-top:10px"><span class="chip">' + esc(t('lbl_yang')) + ' ' + an.yangN + '</span><span class="chip">' + esc(t('lbl_eum')) + ' ' + an.yinN + '</span></div>';
+    // strength + yongsin
+    html += '<h3>' + esc(t('lbl_singang')) + ' · ' + esc(t('lbl_yongsin')) + '</h3>';
+    html += '<div class="chips">' +
+      '<span class="chip gold">' + esc(an.strong ? t('lbl_strong') : t('lbl_weak')) + ' ' + an.ratio + '%</span>' +
+      '<span class="chip"><span class="dot" style="background:' + EL_COLOR[an.yong] + '"></span>' + esc(t('lbl_yongsin')) + ' ' + esc(t(EL_KEY[an.yong])) + (I18N.t(S.lang, 'el' + an.yong) ? ' · ' + esc(t('el' + an.yong)) : '') + '</span>' +
+      '<span class="chip"><span class="dot" style="background:' + EL_COLOR[an.hui] + '"></span>' + esc(t('lbl_huisin')) + ' ' + esc(t(EL_KEY[an.hui])) + '</span></div>';
+    html += meterRow(esc(an.strong ? t('lbl_strong') : t('lbl_weak')), an.ratio, 100, '#E6B84C', an.ratio + '%');
+    // day master
+    html += '<h3>' + esc(t('day_master')) + ' · ' + esc(SJ.STEMS_H[p.d.s]) + ' ' + esc(stemLabel(p.d.s)) + '</h3>';
+    html += '<div class="dm-title">' + esc(t('dm' + p.d.s + 't')) + '</div>';
+    html += '<p class="dm-desc">' + esc(t('dm' + p.d.s + 'd')) + '</p>';
+    // actions
+    html += '<div class="actions">' +
+      '<button class="btn gold sm" type="button" data-act="print" data-kind="saju">' + esc(t('print')) + '</button>' +
+      '<button class="btn ghost sm" type="button" data-act="download" data-kind="saju">' + esc(t('report')) + '</button>' +
+      '<button class="btn ghost sm" type="button" data-act="autosend" data-kind="saju">' + esc(t('autoSend')) + '</button>' +
+      '</div>';
+    html += '</div>';
+    // details: ten gods / stages / hidden stems
+    html += '<details class="acc" open><summary>' + esc(t('lbl_sipsin')) + ' · ' + esc(t('lbl_unseong')) + ' · ' + esc(t('lbl_jijanggan')) + '</summary><div class="acc-body">';
+    var names = [t('p_year'), t('p_month'), t('p_day'), t('p_hour')];
+    var arr = [p.y, p.m, p.d, p.h];
+    html += '<table class="tb"><tr><th></th><th>' + esc(t('lbl_cheongan')) + '</th><th>' + esc(t('lbl_sipsin')) + '</th><th>' + esc(t('lbl_jiji')) + '</th><th>' + esc(t('lbl_jijanggan')) + '</th><th>' + esc(t('lbl_unseong')) + '</th></tr>';
+    for (var s = 0; s < 4; s++) {
+      if (!arr[s]) continue;
+      html += '<tr><th>' + esc(names[s]) + '</th>' +
+        '<td>' + SJ.STEMS_H[arr[s].s] + '</td>' +
+        '<td>' + (s === 2 ? esc(t('day_master')) : esc(t('tg' + SJ.tenGod(p.d.s, arr[s].s)))) + '</td>' +
+        '<td>' + SJ.BRANCHES_H[arr[s].b] + '</td>' +
+        '<td>' + SJ.HIDDEN[arr[s].b].map(function (x) { return SJ.STEMS_H[x] + '(' + esc(t('tg' + SJ.tenGod(p.d.s, x))) + ')'; }).join(' ') + '</td>' +
+        '<td>' + esc(t('st' + SJ.lifeStage(p.d.s, arr[s].b))) + '</td></tr>';
+    }
+    html += '</table></div></details>';
+    // daeun
+    html += '<details class="acc"><summary>' + esc(t('lbl_daeun')) + ' · ' + esc(t('lbl_daeunsu')) + ' ' + esc(t('ageTpl').replace('{n}', an.startAge)) + '</summary><div class="acc-body">';
+    html += '<table class="tb"><tr><th>' + esc(t('myAge')) + '</th><th>' + esc(t('day_master')) + '</th><th>' + esc(t('lbl_sipsin')) + '</th></tr>';
+    for (var k = 0; k < an.daeun.length; k++) {
+      var du = an.daeun[k];
+      html += '<tr><td>' + du.from + '–' + du.to + '</td><td><span class="el-' + EL_CLS[SJ.STEM_EL[du.s]] + '">' + SJ.STEMS_H[du.s] + '</span><span class="el-' + EL_CLS[SJ.BRANCH_EL[du.b]] + '">' + SJ.BRANCHES_H[du.b] + '</span></td><td>' + esc(t('tg' + SJ.tenGod(p.d.s, du.s))) + '</td></tr>';
+    }
+    html += '</table></div></details>';
+    // 24 terms of birth year
+    var year = p.solar.y, terms = SJ.termsInYear(year);
+    html += '<details class="acc"><summary>' + esc(t('lbl_24')) + ' · ' + year + '</summary><div class="acc-body"><table class="tb"><tr><th>' + esc(t('lbl_jeolgi')) + '</th><th></th></tr>';
+    for (var q = 0; q < terms.length; q++) {
+      var tm = terms[q], td = new Date(tm.ms);
+      var isCur = (tm.idx === an.termIdx && Math.abs(tm.ms - (p.jd - 2440587.5) * 86400000) < 20 * 86400000);
+      html += '<tr' + (isCur ? ' style="background:rgba(230,184,76,.14)"' : '') + '><td class="l">' + SJ.TERM_KR[tm.idx] + ' ' + SJ.TERM_H[tm.idx] + '</td><td>' + pad2(td.getMonth() + 1) + '-' + pad2(td.getDate()) + ' ' + pad2(td.getHours()) + ':' + pad2(td.getMinutes()) + '</td></tr>';
+    }
+    html += '</table></div></details>';
+    html += '<p class="muted small" style="margin-top:12px">' + esc(t('disclaimer')) + '</p>';
+    host.innerHTML = html;
+  }
+
+  // ---------- today's fortune ----------
+  function computeToday(profile) {
+    var p = profilePillars(profile);
+    if (!p) return null;
+    var now = new Date();
+    var td = SJ.pillars(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, false);
+    var ts = td.d.s, tb = td.d.b;
+    var de = SJ.STEM_EL[p.d.s], te = SJ.STEM_EL[ts];
+    var rel;
+    if (te === (de + 4) % 5) rel = 86; else if (te === de) rel = 74;
+    else if (te === (de + 1) % 5) rel = 64; else if (te === (de + 2) % 5) rel = 60; else rel = 50;
+    var key = todayKey() + '|' + p.d.s + p.d.b + '|' + (profile.name || '') + '|' + (profile.date || '');
+    var h = hashStr(key);
+    var total = clamp(rel + (h % 31) - 15, 20, 98);
+    var band = total >= 85 ? 0 : total >= 70 ? 1 : total >= 50 ? 2 : total >= 34 ? 3 : 4;
+    function met(i, aff, bonus) {
+      var hh = hashStr(key + ':' + i);
+      return clamp(total + ((hh % 25) - 12) + (te === aff ? bonus : 0), 12, 99);
+    }
+    var metrics = [
+      { k: 'wealth', v: met(1, (de + 2) % 5, 8) },
+      { k: 'love', v: met(2, (de + 3) % 5, 7) },
+      { k: 'work', v: met(3, (de + 1) % 5, 6) },
+      { k: 'health', v: met(4, (de + 4) % 5, 6) }
+    ];
+    var colorIdx = [0, 1, 2, 3, 4][te];
+    if (h % 4 === 0) colorIdx = 5;
+    var colorCss = ["#5fae74", "#d24a39", "#e6b84c", "#e8e2d4", "#2f3a3a", "#8d6fc2"][colorIdx];
+    return {
+      p: p, ts: ts, tb: tb, total: total, band: band, metrics: metrics,
+      colorIdx: colorIdx, colorCss: colorCss, number: (h % 9) + 1, dirIdx: Math.floor(h / 8) % 8,
+      dateStr: fmtDate(now, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })
+    };
+  }
+  function ratingIdx(v) { return v >= 82 ? 0 : v >= 62 ? 1 : v >= 42 ? 2 : 3; }
+  function ringHTML(val) {
+    var circ = 289, off = circ * (1 - clamp(val, 0, 100) / 100);
+    return '<div class="ring"><svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="46" fill="none" stroke="rgba(245,233,206,.14)" stroke-width="10"/><circle cx="56" cy="56" r="46" fill="none" stroke="#E6B84C" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><div class="val"><b>' + val + '</b><span>' + esc(t('total_score')) + '</span></div></div>';
+  }
+  function reportActions(kind) {
+    return '<div class="actions">' +
+      '<button class="btn gold sm" type="button" data-act="print" data-kind="' + kind + '">' + esc(t('print')) + '</button>' +
+      '<button class="btn ghost sm" type="button" data-act="download" data-kind="' + kind + '">' + esc(t('report')) + '</button>' +
+      '<button class="btn ghost sm" type="button" data-act="autosend" data-kind="' + kind + '">' + esc(t('autoSend')) + '</button></div>';
+  }
+  function renderTodayCard(host, f, profile) {
+    var colors = splitList('colors'), dirs = splitList('dirs');
+    var html = '<div class="card">';
+    html += '<h2>' + esc(t('qToday')) + '</h2>';
+    html += '<p class="birthline">' + esc(f.dateStr) + ' · ' + esc(t('today_ganji')) + ': ' + SJ.STEMS_H[f.ts] + SJ.BRANCHES_H[f.tb] + ' (' + esc(stemLabel(f.ts)) + esc(branchLabel(f.tb)) + ')</p>';
+    html += '<div class="ring-wrap">' + ringHTML(f.total) + '<div class="grow"><div class="chips"><span class="chip gold">' + esc(profile.name || t('tab_saju')) + '</span><span class="chip">' + esc(t('day_master')) + ' ' + SJ.STEMS_H[f.p.d.s] + ' · ' + esc(t('dm' + f.p.d.s + 't')) + '</span></div>' +
+      '<p class="dm-desc" style="margin-top:8px">' + esc(t('fb' + f.band)) + '</p></div></div>';
+    html += '<h3>' + esc(t('total_score')) + ' · 4</h3>';
+    for (var i = 0; i < f.metrics.length; i++) {
+      var m = f.metrics[i];
+      html += '<div class="metric"><span>' + esc(t(m.k)) + '</span><div class="bar-bg"><div class="bar-fill" style="width:' + m.v + '%;background:#E6B84C"></div></div><span class="rt">' + m.v + ' · ' + esc(t('rt' + ratingIdx(m.v))) + '</span></div>';
+    }
+    html += '<h3>' + esc(t('lucky_color')) + ' · ' + esc(t('lucky_number')) + ' · ' + esc(t('lucky_dir')) + '</h3>';
+    html += '<div class="chips">' +
+      '<span class="chip"><span class="dot" style="background:' + f.colorCss + ';border:1px solid rgba(255,255,255,.3)"></span>' + esc(colors[f.colorIdx] || '') + '</span>' +
+      '<span class="chip gold">' + f.number + '</span>' +
+      '<span class="chip">' + esc(dirs[f.dirIdx] || '') + '</span></div>';
+    html += '<h3>' + esc(t('today_advice')) + '</h3>';
+    html += '<p class="dm-desc" style="margin-top:0">' + esc(t('fb' + f.band)) + '</p>';
+    html += reportActions('today');
+    html += '<p class="muted small" style="margin:12px 0 0">' + esc(t('disclaimer')) + '</p>';
+    html += '</div>';
+    host.innerHTML = html;
+  }
+  function renderLoveCard(host, f, profile) {
+    var love = f.metrics[1];
+    var h = hashStr(todayKey() + '|love|' + f.p.d.s);
+    var html = '<div class="card">';
+    html += '<h2>' + esc(t('qLove')) + '</h2>';
+    html += '<p class="birthline">' + esc(f.dateStr) + '</p>';
+    html += '<div class="ring-wrap">' + ringHTML(love.v) + '<div class="grow"><div class="chips"><span class="chip gold">' + esc(t('love')) + ' ' + esc(t('rt' + ratingIdx(love.v))) + '</span><span class="chip">' + esc(t('dm' + f.p.d.s + 't')) + '</span></div>' +
+      '<p class="dm-desc" style="margin-top:8px">' + esc(t('ct' + (h % 3))) + '</p></div></div>';
+    html += '<p class="dm-desc">' + esc(t('fb' + f.band)) + '</p>';
+    html += reportActions('love');
+    html += '</div>';
+    host.innerHTML = html;
+  }
+  function renderAskCard(host, f, profile) {
+    var h = hashStr(todayKey() + '|ask|' + f.p.d.s + '|' + (profile.name || ''));
+    var html = '<div class="card">';
+    html += '<h2>' + esc(t('qAsk')) + ' · ' + esc(t('master')) + '</h2>';
+    html += '<p class="dm-desc" style="font-family:var(--font-serif);font-weight:700">' + esc(t('greet' + ((h % 2) + 2))) + '</p>';
+    html += '<p class="dm-desc">' + esc(t('dm' + f.p.d.s + 'd')) + '</p>';
+    html += '<div class="chips"><span class="chip gold">' + esc(t('today_advice')) + '</span><span class="chip">' + esc(t('fb' + f.band)) + '</span></div>';
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  // ---------- compatibility ----------
+  function computeCompat(a, b) {
+    var pa = profilePillars(a), pb = profilePillars(b);
+    if (!pa || !pb) return null;
+    var anA = SJ.analyze(pa, a.gender || 'm'), anB = SJ.analyze(pb, b.gender || 'f');
+    var ea = SJ.STEM_EL[pa.d.s], eb = SJ.STEM_EL[pb.d.s];
+    var rel;
+    if (ea === eb) rel = 70;
+    else if ((ea + 1) % 5 === eb || (eb + 1) % 5 === ea) rel = 82;
+    else if ((ea + 2) % 5 === eb || (eb + 2) % 5 === ea) rel = 58;
+    else rel = 66;
+    var da = pa.d.b, db = pb.d.b, diff = SJ.mod(da - db, 12);
+    var br;
+    if (diff === 0) br = 78;
+    else if (diff === 6) br = 48;
+    else if (diff === 1 || diff === 11) br = 82;
+    else if (diff === 4 || diff === 8) br = 76;
+    else br = 64;
+    var dist = 0; for (var i = 0; i < 5; i++) dist += Math.abs(anA.counts[i] - anB.counts[i]);
+    var bal = clamp(76 - dist * 3, 44, 88);
+    var comp = (anB.counts[anA.yong] > 0 ? 6 : 0) + (anA.counts[anB.yong] > 0 ? 6 : 0);
+    var h = hashStr((a.date || '') + (a.time || '') + '|' + (b.date || '') + (b.time || ''));
+    var score = clamp(Math.round(rel * 0.35 + br * 0.30 + bal * 0.20 + 60 * 0.15 + comp + (h % 13) - 6), 25, 99);
+    return {
+      a: a, b: b, pa: pa, pb: pb, anA: anA, anB: anB, score: score,
+      gi: h % 3, ci: Math.floor(h / 16) % 3, ti: Math.floor(h / 256) % 3,
+      balance: bal, relation: rel, branchRel: br
+    };
+  }
+  function renderCompatForm() {
+    var host = $("#quickResult");
+    var B = S.compatB || {};
+    var aInfo = S.profile ? (esc(S.profile.name || t('compat_a')) + ' · ' + esc(S.profile.date) + (S.profile.time ? ' ' + esc(S.profile.time) : '')) : '';
+    var html = '<div class="card">';
+    html += '<h2>' + esc(t('qCompat')) + '</h2>';
+    if (!S.profile) {
+      html += '<p class="muted small">' + esc(t('no_profile')) + '</p><div class="actions"><button class="btn ghost sm" type="button" data-go="chart">' + esc(t('chart')) + '</button></div></div>';
+      host.innerHTML = html; return;
+    }
+    html += '<p class="birthline"><b>' + esc(t('compat_a')) + '</b> · ' + aInfo + '</p>';
+    html += '<div class="field"><label for="cbName">' + esc(t('compat_b')) + ' · ' + esc(t('name')) + '</label><input class="input" id="cbName" type="text" maxlength="24" value="' + esc(B.name || '') + '"></div>';
+    html += '<div class="field"><label for="cbDate">' + esc(t('birth_date')) + '</label><div class="row">' +
+      '<div class="seg" id="cbCal"><button type="button" data-v="solar" aria-pressed="' + ((B.cal || 'solar') === 'solar') + '">' + esc(t('solar')) + '</button><button type="button" data-v="lunar" aria-pressed="' + (B.cal === 'lunar') + '">' + esc(t('lunar')) + '</button></div>' +
+      '<input class="input grow" id="cbDate" type="date" min="1901-01-01" max="2099-12-31" value="' + esc(B.date || '') + '" style="flex:1 1 160px"></div>' +
+      '<label class="check" id="cbLeapWrap" ' + (B.cal === 'lunar' ? '' : 'hidden') + '><input type="checkbox" id="cbLeap" ' + (B.leap ? 'checked' : '') + '><span>' + esc(t('leap')) + '</span></label></div>';
+    html += '<div class="field"><label for="cbTime">' + esc(t('birth_time')) + '</label><div class="row"><input class="input grow" id="cbTime" type="time" value="' + esc(B.time || '') + '" style="flex:1 1 140px"><label class="check"><input type="checkbox" id="cbUnknown" ' + (B.unknown ? 'checked' : '') + '><span>' + esc(t('unknown')) + '</span></label></div></div>';
+    html += '<div class="actions"><button class="btn red" id="cbGo" type="button">' + esc(t('btn_compat')) + '</button></div></div>';
+    host.innerHTML = html;
+  }
+  function renderCompatResult(host, r) {
+    var cg = I18N.t(S.lang, 'cg' + r.gi), cc = I18N.t(S.lang, 'cc' + r.ci), ct = I18N.t(S.lang, 'ct' + r.ti);
+    var html = '<div class="card">';
+    html += '<h2>' + esc(t('qCompat')) + '</h2>';
+    html += '<p class="birthline">' + esc(r.a.name || t('compat_a')) + ' (' + SJ.STEMS_H[r.pa.d.s] + SJ.BRANCHES_H[r.pa.d.b] + ') ♥ ' + esc(r.b.name || t('compat_b')) + ' (' + SJ.STEMS_H[r.pb.d.s] + SJ.BRANCHES_H[r.pb.d.b] + ')</p>';
+    html += '<div class="ring-wrap">' + ringHTML(r.score) + '<div class="grow"><div class="chips"><span class="chip gold">' + esc(t('compat_score')) + ' ' + r.score + '</span></div>' +
+      '<p class="dm-desc" style="margin-top:8px">' + esc(t('dm' + r.pa.d.s + 't')) + ' × ' + esc(t('dm' + r.pb.d.s + 't')) + '</p></div></div>';
+    html += '<h3>' + esc(t('compat_good')) + '</h3><p class="dm-desc" style="margin-top:0">' + esc(cg) + '</p>';
+    html += '<h3>' + esc(t('compat_caution')) + '</h3><p class="dm-desc" style="margin-top:0">' + esc(cc) + '</p>';
+    html += '<h3>' + esc(t('compat_tips')) + '</h3><p class="dm-desc" style="margin-top:0">' + esc(ct) + '</p>';
+    html += reportActions('compat');
+    html += '<p class="muted small" style="margin:12px 0 0">' + esc(t('disclaimer')) + '</p>';
+    html += '</div>';
+    host.innerHTML = html;
+  }
+  function renderQuick() {
+    var host = $("#quickResult");
+    if (!host) return;
+    $$(".qbtn").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-q") === S.quick ? "true" : "false"); });
+    if (!S.quick) { host.innerHTML = ""; return; }
+    if (S.quick === "compat") {
+      if (S.compat) renderCompatResult(host, S.compat); else renderCompatForm();
+      return;
+    }
+    if (!S.profile) { host.innerHTML = '<div class="card"><p class="muted small" style="margin:0">' + esc(t('no_profile')) + '</p><div class="actions"><button class="btn ghost sm" type="button" data-go="chart">' + esc(t('chart')) + '</button></div></div>'; return; }
+    var f = computeToday(S.profile);
+    if (!f) { host.innerHTML = ""; return; }
+    if (S.quick === "today") renderTodayCard(host, f, S.profile);
+    else if (S.quick === "love") renderLoveCard(host, f, S.profile);
+    else renderAskCard(host, f, S.profile);
+  }
+
+  // ---------- report (print / download / auto-send stub) ----------
+  function reportDoc(kind) {
+    var e = esc, body = "";
+    var dt = fmtDate(new Date(), { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+    if (kind === 'saju' && S.chart) {
+      var c = S.chart, p = c.p, an = c.an;
+      body += '<h1>' + e((c.profile.name || t('sec_manse')) + ' · ' + t('lbl_wonguk')) + '</h1>';
+      body += '<p class="muted">' + e(birthLine(c)) + '</p>';
+      body += '<h2>' + e(t('lbl_wonguk')) + '</h2><table><tr><th></th><th>' + e(t('p_year')) + '</th><th>' + e(t('p_month')) + '</th><th>' + e(t('p_day')) + '</th><th>' + e(t('p_hour')) + '</th></tr>';
+      var names = [t('p_year'), t('p_month'), t('p_day'), t('p_hour')], arr = [p.y, p.m, p.d, p.h];
+      function row(label, fn) {
+        var r = '<tr><td class="l"><b>' + e(label) + '</b></td>';
+        for (var i = 0; i < 4; i++) r += '<td>' + (arr[i] ? fn(arr[i], i) : '—') + '</td>';
+        return r + '</tr>';
+      }
+      body += row(t('lbl_cheongan'), function (x) { return SJ.STEMS_H[x.s] + ' ' + e(stemLabel(x.s)); });
+      body += row(t('lbl_sipsin'), function (x, i) { return e(i === 2 ? t('day_master') : t('tg' + SJ.tenGod(p.d.s, x.s))); });
+      body += row(t('lbl_jiji'), function (x) { return SJ.BRANCHES_H[x.b] + ' ' + e(branchLabel(x.b)); });
+      body += row(t('lbl_jijanggan'), function (x) { return SJ.HIDDEN[x.b].map(function (h) { return SJ.STEMS_H[h]; }).join(' '); });
+      body += row(t('lbl_unseong'), function (x) { return e(t('st' + SJ.lifeStage(p.d.s, x.b))); });
+      body += '</table>';
+      body += '<h2>' + e(t('elem_title')) + ' · ' + e(t('lbl_balance')) + '</h2><table><tr>' + [0, 1, 2, 3, 4].map(function (i) { return '<th>' + e(t(EL_KEY[i])) + '</th>'; }).join('') + '</tr><tr>' + an.counts.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '</tr></table>';
+      body += '<p>' + e(t('lbl_singang')) + ': ' + e(an.strong ? t('lbl_strong') : t('lbl_weak')) + ' (' + an.ratio + '%) · ' + e(t('lbl_yongsin')) + ': ' + e(t(EL_KEY[an.yong])) + ' · ' + e(t('lbl_huisin')) + ': ' + e(t(EL_KEY[an.hui])) + ' · ' + e(t('lbl_yang')) + ' ' + an.yangN + ' / ' + e(t('lbl_eum')) + ' ' + an.yinN + '</p>';
+      body += '<h2>' + e(t('day_master')) + ' ' + SJ.STEMS_H[p.d.s] + ' — ' + e(t('dm' + p.d.s + 't')) + '</h2><p>' + e(t('dm' + p.d.s + 'd')) + '</p>';
+      body += '<h2>' + e(t('lbl_daeun')) + '</h2><table><tr><th>' + e(t('myAge')) + '</th>' + an.daeun.map(function (d) { return '<th>' + d.from + '–' + d.to + '</th>'; }).join('') + '</tr><tr><th>' + e(t('lbl_cheongan')) + '</th>' + an.daeun.map(function (d) { return '<td>' + SJ.STEMS_H[d.s] + SJ.BRANCHES_H[d.b] + '</td>'; }).join('') + '</tr><tr><th>' + e(t('lbl_sipsin')) + '</th>' + an.daeun.map(function (d) { return '<td>' + e(t('tg' + SJ.tenGod(p.d.s, d.s))) + '</td>'; }).join('') + '</tr></table>';
+    } else if (kind === 'compat' && S.compat) {
+      var r = S.compat;
+      body += '<h1>' + e(t('qCompat')) + ' — ' + e(r.a.name || t('compat_a')) + ' ♥ ' + e(r.b.name || t('compat_b')) + '</h1>';
+      body += '<p class="muted">' + e(dt) + '</p>';
+      body += '<p><b>' + e(t('compat_a')) + ':</b> ' + SJ.STEMS_H[r.pa.d.s] + SJ.BRANCHES_H[r.pa.d.b] + ' (' + e(t('dm' + r.pa.d.s + 't')) + ') · <b>' + e(t('compat_b')) + ':</b> ' + SJ.STEMS_H[r.pb.d.s] + SJ.BRANCHES_H[r.pb.d.b] + ' (' + e(t('dm' + r.pb.d.s + 't')) + ')</p>';
+      body += '<h2>' + e(t('compat_score')) + ': ' + r.score + '</h2>';
+      body += '<h2>' + e(t('compat_good')) + '</h2><p>' + e(I18N.t(S.lang, 'cg' + r.gi)) + '</p>';
+      body += '<h2>' + e(t('compat_caution')) + '</h2><p>' + e(I18N.t(S.lang, 'cc' + r.ci)) + '</p>';
+      body += '<h2>' + e(t('compat_tips')) + '</h2><p>' + e(I18N.t(S.lang, 'ct' + r.ti)) + '</p>';
+    } else if (S.profile) {
+      var f = computeToday(S.profile);
+      if (!f) return null;
+      var colors = splitList('colors'), dirs = splitList('dirs');
+      body += '<h1>' + e(t('qToday')) + ' — ' + e(S.profile.name || '') + '</h1>';
+      body += '<p class="muted">' + e(f.dateStr) + ' · ' + e(t('today_ganji')) + ': ' + SJ.STEMS_H[f.ts] + SJ.BRANCHES_H[f.tb] + '</p>';
+      body += '<h2>' + e(t('total_score')) + ': ' + f.total + ' / 100</h2><p>' + e(t('fb' + f.band)) + '</p>';
+      body += '<table><tr>' + f.metrics.map(function (m) { return '<th>' + e(t(m.k)) + '</th>'; }).join('') + '</tr><tr>' + f.metrics.map(function (m) { return '<td>' + m.v + ' · ' + e(t('rt' + ratingIdx(m.v))) + '</td>'; }).join('') + '</tr></table>';
+      body += '<p>' + e(t('lucky_color')) + ': ' + e(colors[f.colorIdx] || '') + ' · ' + e(t('lucky_number')) + ': ' + f.number + ' · ' + e(t('lucky_dir')) + ': ' + e(dirs[f.dirIdx] || '') + '</p>';
+      body += '<p><b>' + e(t('day_master')) + ':</b> ' + SJ.STEMS_H[f.p.d.s] + ' ' + e(t('dm' + f.p.d.s + 't')) + ' — ' + e(t('dm' + f.p.d.s + 'd')) + '</p>';
+    } else return null;
+    body += '<p class="pr-foot">' + e(t('disclaimer')) + ' · DalChaDang · ' + e(dt) + '</p>';
+    return { body: body, title: '달차당 리포트 · ' + dt };
+  }
+  function reportCss() {
+    return "body{font-family:Georgia,'Noto Serif KR',serif;color:#1b140a;background:#fffdf7;padding:28px;line-height:1.55;max-width:820px;margin:0 auto}h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;margin:18px 0 6px;border-bottom:1.5px solid #b8913f;padding-bottom:3px}table{width:100%;border-collapse:collapse;margin:6px 0}th,td{border:.6px solid #b9a983;padding:6px 4px;font-size:13px;text-align:center}td.l{text-align:left}.muted{color:#5c4f3a;font-size:13px}.pr-foot{margin-top:22px;font-size:11px;color:#6a5b42}@media print{@page{margin:14mm}body{padding:0;background:#fff}}";
+  }
+  function doPrint(kind) {
+    var doc = reportDoc(kind);
+    if (!doc) { toast(t('disclaimer')); return; }
+    $("#printArea").innerHTML = doc.body;
+    try { window.print(); } catch (err) { toast(t('report') + ': ' + t('premium_note')); }
+  }
+  function doDownload(kind) {
+    var doc = reportDoc(kind);
+    if (!doc) { toast(t('disclaimer')); return; }
+    var html = '<!DOCTYPE html><html lang="' + esc(S.lang) + '" dir="' + (isRtl() ? 'rtl' : 'ltr') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(doc.title) + '</title><style>' + reportCss() + '</style></head><body>' + doc.body + '</body></html>';
+    try {
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'dalchadang-' + kind + '-' + todayKey().replace(/-/g, '') + '.html';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast(t('saved'));
+    } catch (err) { doPrint(kind); }
+  }
+  function doAutoSend() { toast(t('autoSendNote')); }
+
+  // ---------- billing stub (Play Billing hook point) ----------
+  window.SajuBilling = {
+    available: false,
+    provider: null, // 'play-billing' once digital goods bridge is shipped
+    products: {
+      premium_2027_daeun: { type: 'inapp', titleKey: 'pr0t' },
+      premium_wealth: { type: 'inapp', titleKey: 'pr1t' },
+      premium_affinity: { type: 'inapp', titleKey: 'pr2t' }
+    },
+    isReady: function () { return !!this.available; },
+    purchase: function (sku) {
+      // TODO(Play Billing): wire to the Android wrapper (Digital Goods API / BillingClient)
+      return Promise.resolve({ ok: false, reason: 'not_available', sku: sku });
+    },
+    restore: function () { return Promise.resolve({ ok: false, reason: 'not_available' }); }
+  };
+  var PREMIUM_SKUS = ['premium_2027_daeun', 'premium_wealth', 'premium_affinity'];
+
+  // ---------- events ----------
+  function setSeg(seg, v) {
+    $$(seg + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+  }
+  function segVal(seg) { var b = $(seg + ' button[aria-pressed="true"]'); return b ? b.getAttribute('data-v') : ''; }
+
+  function bind() {
+    $("#langBtn").addEventListener('click', openLangModal);
+    $("#transPick").addEventListener('click', openLangModal);
+    $("#langClose").addEventListener('click', closeLangModal);
+    $("#langModal").addEventListener('click', function (ev) { if (ev.target === $("#langModal")) closeLangModal(); });
+    $("#langSearch").addEventListener('input', function () { renderLangList(this.value); });
+    $("#langList").addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-code]'); if (!b) return;
+      setLang(b.getAttribute('data-code'));
+      closeLangModal();
+    });
+    $$(".tabbar .tb").forEach(function (b) { b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); }); });
+    $("#coinBtn").addEventListener('click', function () { switchTab('wallet'); });
+    $("#attendBtn").addEventListener('click', attendClick);
+    $("#freeBtn").addEventListener('click', function () { goQuick('today'); });
+    $("#pressBtn").addEventListener('click', function () {
+      S.greetIdx = (S.greetIdx + 1) % 3;
+      $("#greetText").textContent = t('greet' + (S.greetIdx + 1));
+    });
+    $("#zIn").addEventListener('click', function () { S.autoZoom = false; $("#zAuto").setAttribute('aria-pressed', 'false'); $("#statusText").textContent = t('auto') + ' ' + Math.round(S.zoom * 100) + '%'; setZoom(S.zoom + 0.12); });
+    $("#zOut").addEventListener('click', function () { S.autoZoom = false; $("#zAuto").setAttribute('aria-pressed', 'false'); setZoom(S.zoom - 0.12); $("#statusText").textContent = t('auto') + ' ' + Math.round(S.zoom * 100) + '%'; });
+    $("#zAuto").addEventListener('click', function () {
+      S.autoZoom = !S.autoZoom;
+      $("#zAuto").setAttribute('aria-pressed', S.autoZoom ? 'true' : 'false');
+      if (S.autoZoom) { setZoom(1.06); $("#statusText").textContent = t('status'); } else $("#statusText").textContent = t('auto') + ' ' + Math.round(S.zoom * 100) + '%';
+    });
+    $("#pmSave").addEventListener('click', function () {
+      var name = $("#pmName").value.trim(), age = parseInt($("#pmAge").value, 10);
+      if (!S.profile) S.profile = { date: '', cal: 'solar', gender: 'm', unknown: true, time: '' };
+      S.profile.name = name;
+      S.profile.age = isNaN(age) ? null : age;
+      LS.set('sj:profile', JSON.stringify(S.profile));
+      renderHeader(); renderQuick(); renderTeaser();
+      toast(t('saved'));
+    });
+    // chart form
+    $("#fGender").addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (b) setSeg('#fGender', b.getAttribute('data-v')); });
+    $("#fCal").addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-v]'); if (!b) return;
+      setSeg('#fCal', b.getAttribute('data-v'));
+      $("#leapWrap").hidden = b.getAttribute('data-v') !== 'lunar';
+    });
+    $("#fTimeUnknown").addEventListener('change', function () { $("#fTime").disabled = this.checked; });
+    $("#sajuForm").addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ds = $("#fDate").value; if (!ds) return;
+      var cal = segVal('#fCal'), gender = segVal('#fGender') || 'm';
+      var leap = cal === 'lunar' && $("#fLeap").checked;
+      var unknown = $("#fTimeUnknown").checked || !$("#fTime").value;
+      var time = unknown ? '' : $("#fTime").value;
+      var profile = { name: $("#fName").value.trim(), gender: gender, date: ds, cal: cal, leap: leap, unknown: unknown, time: time };
+      var chart = makeChart(profile);
+      if (!chart) { toast(t('birth_date')); return; }
+      S.profile = profile; S.chart = chart;
+      LS.set('sj:profile', JSON.stringify(profile));
+      saveHist({ type: 'saju', ts: Date.now(), name: profile.name, summary: SJ.STEMS_H[chart.p.d.s] + SJ.BRANCHES_H[chart.p.d.b] + ' · ' + t('dm' + chart.p.d.s + 't'), profile: profile });
+      renderHeader(); renderSajuResult(); renderHistory(); renderTeaser(); renderQuick();
+      var el = $("#sajuResult"); if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+    });
+    // delegated clicks
+    document.addEventListener('click', function (ev) {
+      var q = ev.target.closest('[data-q]');
+      if (q) { goQuick(q.getAttribute('data-q')); return; }
+      var go = ev.target.closest('[data-go]');
+      if (go) { switchTab(go.getAttribute('data-go')); return; }
+      var buy = ev.target.closest('[data-buy]');
+      if (buy) {
+        var sku = PREMIUM_SKUS[+buy.getAttribute('data-buy')] || PREMIUM_SKUS[0];
+        if (window.SajuBilling && window.SajuBilling.purchase) {
+          window.SajuBilling.purchase(sku).then(function (res) {
+            toast(t('premium_note') + (res && res.ok ? '' : ''));
+          });
+        } else toast(t('premium_note'));
+        return;
+      }
+      var act = ev.target.closest('[data-act]');
+      if (act) {
+        var kind = act.getAttribute('data-kind'), a = act.getAttribute('data-act');
+        if (a === 'print') doPrint(kind === 'compat' ? 'compat' : (kind === 'saju' ? 'saju' : 'today'));
+        else if (a === 'download') doDownload(kind === 'compat' ? 'compat' : (kind === 'saju' ? 'saju' : 'today'));
+        else doAutoSend();
+        return;
+      }
+      var hv = ev.target.closest('[data-hview]');
+      if (hv) {
+        var k = hv.getAttribute('data-hview'), it;
+        try { it = JSON.parse(LS.get(k)); } catch (e) { it = null; }
+        if (!it) return;
+        if (it.type === 'saju' && it.profile) {
+          fillForm(it.profile);
+          var ch = makeChart(it.profile);
+          if (ch) { S.profile = it.profile; S.chart = ch; renderSajuResult(); renderTeaser(); renderHeader(); }
+          switchTab('chart');
+        } else if (it.type === 'compat' && it.a && it.b) {
+          S.compat = computeCompat(it.a, it.b); S.quick = 'compat';
+          if (S.compat) { S.profile = S.profile || it.a; S.compatB = it.b; }
+          switchTab('home'); renderQuick();
+        }
+        return;
+      }
+      var hd = ev.target.closest('[data-hdel]');
+      if (hd) { LS.del(hd.getAttribute('data-hdel')); renderHistory(); return; }
+      var cs = ev.target.closest('#cbCal button');
+      if (cs) { setSeg('#cbCal', cs.getAttribute('data-v')); $("#cbLeapWrap").hidden = cs.getAttribute('data-v') !== 'lunar'; return; }
+      if (ev.target.closest('#cbGo')) {
+        var b = { name: $("#cbName").value.trim(), date: $("#cbDate").value, cal: segVal('#cbCal') || 'solar', leap: $("#cbLeap") ? $("#cbLeap").checked : false, time: $("#cbTime").value, unknown: $("#cbUnknown").checked || !$("#cbTime").value, gender: 'f' };
+        if (!b.date) { toast(t('birth_date')); return; }
+        S.compatB = b;
+        var r = computeCompat(S.profile, b);
+        if (!r) { toast(t('birth_date')); return; }
+        S.compat = r;
+        saveHist({ type: 'compat', ts: Date.now(), a: { name: S.profile.name, date: S.profile.date, cal: S.profile.cal, leap: S.profile.leap, time: S.profile.time, unknown: S.profile.unknown, gender: S.profile.gender || 'm' }, b: b, score: r.score });
+        renderCompatResult($("#quickResult"), r);
+        renderHistory();
+        return;
+      }
+    });
+    document.addEventListener('change', function (ev) {
+      if (ev.target && ev.target.id === 'cbUnknown') { var ti = $("#cbTime"); if (ti) ti.disabled = ev.target.checked; }
+    });
+  }
+
+  function goQuick(kind) {
+    if (kind === 'compat') { S.quick = 'compat'; switchTab('home'); renderQuick(); return; }
+    if (!S.profile || !S.profile.date) { toast(t('no_profile')); switchTab('chart'); return; }
+    S.quick = kind; switchTab('home');
+    if (kind === 'today' || kind === 'love' || kind === 'ask') S.compat = null;
+    renderQuick();
+    setTimeout(function () { var el = $("#quickResult"); if (el && el.scrollIntoView) try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+  }
+
+  function fillForm(p) {
+    if (!p) return;
+    $("#fName").value = p.name || '';
+    if (p.date) $("#fDate").value = p.date;
+    setSeg('#fGender', p.gender === 'f' ? 'f' : 'm');
+    setSeg('#fCal', p.cal === 'lunar' ? 'lunar' : 'solar');
+    $("#leapWrap").hidden = p.cal !== 'lunar';
+    $("#fLeap").checked = !!p.leap;
+    $("#fTime").value = p.time || '';
+    $("#fTimeUnknown").checked = !!p.unknown;
+    $("#fTime").disabled = !!p.unknown;
+  }
+
+  // ---------- init ----------
+  function init() {
+    loadStorage();
+    bind();
+    applyLang();
+    switchTab('home');
+    setZoom(S.zoom);
+    startAutoZoom();
+    if (S.profile && S.profile.date) {
+      fillForm(S.profile);
+      var ch = makeChart(S.profile);
+      if (ch) { S.chart = ch; renderSajuResult(); }
+    }
+    // service worker (only on https hosting, silent otherwise)
+    try {
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>

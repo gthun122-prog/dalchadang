@@ -1,0 +1,68 @@
+{
+  "id": "com.sajuhanjan.app",
+  "name": "달차당 — DalChaDang: Korean Fortune & Saju",
+  "short_name": "달차당",
+  "description": "Korean Saju (Four Pillars) & Manseryeok almanac, Myeongri reading (Ten Gods, 12 Life Stages, Daeun), daily fortune and compatibility. 124-language world edition with RTL support.",
+  "lang": "ko",
+  "dir": "auto",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0b211f",
+  "background_color": "#071a18",
+  "categories": [
+    "lifestyle",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "오늘의 운세",
+      "short_name": "오늘 운세",
+      "url": "./index.html?tab=today",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "내 명식 (만세력)",
+      "short_name": "내 명식",
+      "url": "./index.html?tab=chart",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
