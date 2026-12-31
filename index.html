@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b211f">
-<meta name="description" content="달차당 — 만세력 사주팔자, 명리학 십신·12운성·대운, 오늘의 운세, 궁합. 124개 언어 월드판.">
+<meta name="description" content="달차당 — 만세력 사주팔자, 명리학 십신·12운성·대운, 오늘의 운세, 궁합. 128개 언어 월드판.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -240,6 +240,35 @@ table.tb td.l{text-align:start}
   #printArea .muted{color:#5c4f3a}
   #printArea .pr-foot{margin-top:18pt; font-size:9pt; color:#6a5b42;}
 }
+/* ---------- summary badge (한눈에 보기) ---------- */
+.sumcard{position:relative; border-radius:18px; padding:13px 14px 12px; margin:0 0 12px; background:linear-gradient(150deg, rgba(230,184,76,.22), rgba(245,233,206,.06) 60%, rgba(7,28,25,.4)); border:1px solid rgba(230,184,76,.5); box-shadow:0 10px 26px rgba(0,0,0,.28);}
+.sumcard .sum-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;}
+.sumcard .sum-label{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--gold-2);}
+.sumcard .sum-score{font-family:var(--font-serif); font-size:13px; font-weight:700; color:var(--cream); white-space:nowrap;}
+.sumcard .sum-score b{font-size:26px; color:var(--gold); line-height:1; margin-right:2px;}
+.sumcard .sum-line{margin:0 0 9px; font-family:var(--font-serif); font-weight:700; font-size:15.5px; line-height:1.5; color:var(--cream);}
+.sumcard .chips{gap:5px;}
+.sumcard .chip{font-size:11.5px; padding:4px 9px;}
+/* ---------- Yeonhwa AI chat ---------- */
+.chat-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;}
+.chat-head h3{margin:0; font-size:15px;}
+.chat-log{display:flex; flex-direction:column; gap:9px; max-height:360px; overflow-y:auto; padding:2px 2px 6px;}
+.chat-row{display:flex; gap:7px; align-items:flex-end; max-width:100%;}
+.chat-row.me{flex-direction:row-reverse;}
+.chat-av{flex:none; width:28px; height:28px; border-radius:50%; background:linear-gradient(180deg,#f0c665,#d9a23a); color:#3a2708; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center;}
+.chat-row.me .chat-av{background:rgba(245,233,206,.16); color:var(--cream);}
+.cbub{max-width:82%; padding:10px 13px; border-radius:16px; font-size:13.5px; line-height:1.62; white-space:pre-line; word-break:break-word; overflow-wrap:anywhere;}
+.chat-row.her .cbub{background:linear-gradient(180deg,#f8eed6,#efe1c0); color:var(--ink); border-bottom-left-radius:6px; font-family:var(--font-serif); font-weight:600;}
+.chat-row.me .cbub{background:rgba(230,184,76,.2); border:1px solid rgba(230,184,76,.45); color:var(--cream); border-bottom-right-radius:6px; font-weight:600;}
+.cbub .ev{display:flex; flex-wrap:wrap; gap:4px; margin-top:9px; padding-top:8px; border-top:1px dashed rgba(42,32,20,.22); font-family:var(--font-body); white-space:normal;}
+.cbub .ev i{font-style:normal; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(42,32,20,.08); border:1px solid rgba(42,32,20,.18); color:var(--ink-2);}
+.chat-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+.cchip{padding:7px 11px; border-radius:999px; background:rgba(245,233,206,.09); border:1px solid rgba(230,184,76,.38); color:var(--cream); font-size:12.5px; font-weight:700;}
+.cchip:active{transform:scale(.96);}
+.chat-form{display:flex; gap:7px; margin-top:9px;}
+.chat-form .input{min-height:44px; font-size:15px;}
+.chat-form .btn{flex:none; min-height:44px;}
+#dmResult{margin:10px 0 0; min-height:1.2em;}
 </style>
 </head>
 <body>
@@ -253,7 +282,7 @@ table.tb td.l{text-align:start}
       </div>
       <div class="hd-right">
         <button class="pill lang-pill" id="langBtn" type="button" aria-haspopup="dialog" aria-label="Language">
-          <span aria-hidden="true">🌐</span><span class="lcount">124</span><span id="langName">한국어</span><span aria-hidden="true" style="opacity:.7">▾</span>
+          <span aria-hidden="true">🌐</span><span class="lcount">128</span><span id="langName">한국어</span><span aria-hidden="true" style="opacity:.7">▾</span>
         </button>
         <button class="pill coin-pill" id="coinBtn" type="button" aria-label="Coins">
           <span class="coin-ico" aria-hidden="true">1</span><span id="coinVal">40</span>
@@ -289,6 +318,26 @@ table.tb td.l{text-align:start}
           <p class="status" id="statusText" data-i18n="status">연꽃 부채를 살랑이며 기다리는 중 · 자동 줌</p>
         </div>
       </div>
+
+      <!-- 대화형 AI 연화 선생 -->
+      <section class="card" id="chatCard" aria-label="연화 선생 대화">
+        <div class="chat-head">
+          <h3 id="chatTitle">연화 선생과 대화</h3>
+          <button class="btn ghost sm" id="chatNew" type="button">새 대화</button>
+        </div>
+        <div id="chatSum"></div>
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="chat-chips" id="chatChips"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input class="input grow" id="chatInput" type="text" maxlength="200" placeholder="고민이나 질문을 적어 보세요..." aria-label="질문 입력">
+          <button class="btn gold" id="chatSend" type="submit">보내기</button>
+        </form>
+        <div class="actions" id="chatActions">
+          <button class="btn gold sm" type="button" data-act="print" data-kind="chat"><span data-i18n="print">PDF 저장</span></button>
+          <button class="btn ghost sm" type="button" data-act="download" data-kind="chat"><span data-i18n="report">리포트 저장</span></button>
+          <button class="btn ghost sm" type="button" data-act="autosend" data-kind="chat"><span data-i18n="autoSend">PDF 자동 DM 발송</span></button>
+        </div>
+      </section>
 
       <div class="quick-row" role="group" aria-label="Quick fortune">
         <button class="qbtn" type="button" data-q="today"><b>🔮</b><span data-i18n="qToday">오늘의 운세</span></button>
@@ -417,6 +466,32 @@ table.tb td.l{text-align:start}
     </div>
     <input class="input" id="langSearch" type="search" data-i18n-ph="search_lang" placeholder="언어 검색" autocomplete="off">
     <div class="lang-list" id="langList" role="listbox"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="dmModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle">
+  <div class="sheet">
+    <div class="sheet-h">
+      <h2 id="dmTitle">PDF 자동 DM 발송 신청</h2>
+      <button class="iconbtn" id="dmClose" type="button">닫기</button>
+    </div>
+    <p class="muted small" id="dmNote" style="margin:0 0 10px"></p>
+    <div class="field">
+      <label id="dmChannelLabel">받을 채널</label>
+      <div class="seg" id="dmChannel">
+        <button type="button" data-v="email" data-i="0" aria-pressed="true">이메일</button>
+        <button type="button" data-v="threads" data-i="1" aria-pressed="false">스레드</button>
+        <button type="button" data-v="instagram" data-i="2" aria-pressed="false">인스타그램</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="dmTo" id="dmToLabel">받을 곳</label>
+      <input class="input" id="dmTo" type="text" maxlength="120" autocomplete="off" placeholder="받을 이메일 주소">
+    </div>
+    <p class="muted small" id="dmResult" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <button class="btn gold" id="dmSubmit" type="button">신청하기</button>
+    </div>
   </div>
 </div>
 
@@ -748,6 +823,8 @@ window.SJ = SJ;
     try { S.attend = JSON.parse(LS.get("sj:attend") || "[]"); } catch (e) { S.attend = []; }
     if (!Array.isArray(S.attend)) S.attend = [];
     try { S.profile = JSON.parse(LS.get("sj:profile") || "null"); } catch (e) { S.profile = null; }
+    S.chat = []; S.chatTopic = null;
+    loadChat();
   }
 
   // ---------- header ----------
@@ -804,6 +881,8 @@ window.SJ = SJ;
     renderWallet();
     renderHistory();
     renderQuick();
+    renderChat();
+    if (!$("#dmModal").classList.contains("hidden")) updateDmLabels();
     if (S.chart) renderSajuResult();
   }
   function setLang(code) {
@@ -1125,7 +1204,7 @@ window.SJ = SJ;
     }
     html += '</table></div></details>';
     html += '<p class="muted small" style="margin-top:12px">' + esc(t('disclaimer')) + '</p>';
-    host.innerHTML = html;
+    host.innerHTML = summaryBadge('saju') + html;
   }
 
   // ---------- today's fortune ----------
@@ -1195,7 +1274,7 @@ window.SJ = SJ;
     html += reportActions('today');
     html += '<p class="muted small" style="margin:12px 0 0">' + esc(t('disclaimer')) + '</p>';
     html += '</div>';
-    host.innerHTML = html;
+    host.innerHTML = summaryBadge('today') + html;
   }
   function renderLoveCard(host, f, profile) {
     var love = f.metrics[1];
@@ -1219,6 +1298,540 @@ window.SJ = SJ;
     html += '<div class="chips"><span class="chip gold">' + esc(t('today_advice')) + '</span><span class="chip">' + esc(t('fb' + f.band)) + '</span></div>';
     html += '</div>';
     host.innerHTML = html;
+  }
+
+  // ========== 한눈에 보기 요약 배지 (사주·운세·상담 공통) ==========
+  function aiLabel(k) {
+    var ko = S.lang === "ko";
+    var d = ko ? {
+      glance: "한눈에 보기", today: "오늘", pts: "점",
+      chatTitle: "연화 선생과 대화", chatNew: "새 대화",
+      ph: "고민이나 질문을 적어 보세요...", send: "보내기",
+      chips: ["연애·썸", "그 사람 속마음", "재물·일", "오늘 내 기운"],
+      chipMsgs: ["요즘 연애·썸 고민이 있어요. 흐름이 어떨까요?", "그 사람 속마음이 궁금해요.", "요즘 재물·일 운이 궁금해요.", "오늘 내 기운을 알려 주세요."],
+      intro: "어서 오세요. 궁금한 마음 이야기를 편하게 적어 주세요. 연애, 그 사람 속마음, 재물·일, 오늘의 기운 무엇이든 좋아요.",
+      goChart: "내 명식에 생년월일 입력하기",
+      noChart: "생년월일을 아직 몰라 오늘 일진으로만 먼저 봐 드릴게요. 내 명식에서 생년월일을 넣어 주시면 사주팔자·용신까지 함께 짚어 드려요.",
+      thinking: "잠시 부채를 접고 생각해 볼게요…",
+      dmTitle: "PDF 자동 DM 발송 신청",
+      dmNote: "지금은 웹/앱 단독 버전이라 바로 발송되지 않아요. 신청을 남겨 두시면 서버가 연결되는 대로 PDF 리포트를 보내 드려요.",
+      dmChannels: ["이메일", "스레드", "인스타그램"], dmPh: ["받을 이메일 주소", "@아이디 (스레드)", "@아이디 (인스타그램)"],
+      dmChannelLabel: "받을 채널", dmToLabel: "받을 곳",
+      dmSubmit: "신청하기", dmClose: "닫기", dmNeed: "받을 곳을 입력해 주세요.",
+      dmDone: "요청이 접수되었어요! 현재 웹/앱 단독 버전에서는 바로 파일 저장을 이용하실 수 있고, 서버 연결 시 PDF 자동 DM이 발송됩니다."
+    } : {
+      glance: "At a glance", today: "today", pts: " pts",
+      chatTitle: "Talk with Master Yeonhwa", chatNew: "New chat",
+      ph: "Tell me what weighs on your heart...", send: "Send",
+      chips: ["Love", "Their heart", "Money · work", "Today's energy"],
+      chipMsgs: ["I have a love question. What is the flow like?", "What is in their heart?", "How is my money and work luck?", "How is my energy today?"],
+      intro: "Welcome. Write what is on your heart — love, someone's feelings, money and work, or today's energy.",
+      goChart: "Enter birth date in My Chart",
+      noChart: "I can read today's almanac alone for now. Add your birth date in My Chart and I will read your four pillars and useful element too.",
+      thinking: "Let me fold my fan and think for a moment…",
+      dmTitle: "Send PDF by DM — request",
+      dmNote: "This standalone web/app version cannot send automatically yet. Leave a request and the PDF report will be sent once the server is connected.",
+      dmChannels: ["Email", "Threads", "Instagram"], dmPh: ["Email address", "@id (Threads)", "@id (Instagram)"],
+      dmChannelLabel: "Channel", dmToLabel: "Send to",
+      dmSubmit: "Request", dmClose: "Close", dmNeed: "Please enter where to send it.",
+      dmDone: "Your request was received! In this standalone version you can save the file right now; the PDF will be sent by DM once the server is connected."
+    };
+    return d[k];
+  }
+
+  function currentChart() {
+    if (!S.profile || !S.profile.date) return null;
+    var pr = S.profile, ch = S.chart;
+    if (ch && ch.profile && ch.profile.date === pr.date && (ch.profile.time || "") === (pr.time || "") && ch.profile.cal === pr.cal && (ch.profile.gender || "m") === (pr.gender || "m")) return ch;
+    return makeChart(pr);
+  }
+  function summaryBadge(kind) {
+    var pr = S.profile;
+    if (!pr || !pr.date) return "";
+    var ch = currentChart(); if (!ch) return "";
+    var p = ch.p, an = ch.an, f = computeToday(pr);
+    if (!f) return "";
+    var colors = splitList("colors"), dirs = splitList("dirs");
+    var stem = SJ.STEMS_H[p.d.s], stemKr = stemLabel(p.d.s);
+    var strongTxt = an.strong ? t("lbl_strong") : t("lbl_weak");
+    var line;
+    if (kind === "saju") {
+      line = (pr.name ? pr.name + "님 · " : "") + stem + " " + stemKr + " 일간 · " + strongTxt + " " + an.ratio + "% — " + t("dm" + p.d.s + "t") + ". " + t("lbl_yongsin") + " " + t(EL_KEY[an.yong]) + " 기운을 쓰면 흐름이 트여요.";
+    } else {
+      line = t("fb" + f.band) + " · " + t("today_ganji") + " " + SJ.STEMS_H[f.ts] + SJ.BRANCHES_H[f.tb] + " · " + t("day_master") + " " + stem + " " + stemKr;
+    }
+    return '<div class="sumcard" role="note">' +
+      '<div class="sum-top"><span class="sum-label">' + esc(aiLabel("glance")) + ' · ' + esc(aiLabel("today")) + '</span>' +
+      '<span class="sum-score"><b>' + f.total + '</b>' + esc(aiLabel("pts")) + '</span></div>' +
+      '<p class="sum-line">' + esc(line) + '</p>' +
+      '<div class="chips">' +
+      '<span class="chip gold">' + esc(t("day_master")) + ' ' + esc(stem + "·" + stemKr) + '</span>' +
+      '<span class="chip"><span class="dot" style="background:' + EL_COLOR[an.yong] + '"></span>' + esc(t("lbl_yongsin")) + ' ' + esc(t(EL_KEY[an.yong])) + '</span>' +
+      '<span class="chip"><span class="dot" style="background:' + f.colorCss + ';border:1px solid rgba(255,255,255,.3)"></span>' + esc(t("lucky_color")) + ' ' + esc(colors[f.colorIdx] || "") + '</span>' +
+      '<span class="chip">' + esc(t("lucky_number")) + ' ' + f.number + '</span>' +
+      '<span class="chip">' + esc(t("lucky_dir")) + ' ' + esc(dirs[f.dirIdx] || "") + '</span>' +
+      '</div></div>';
+  }
+
+  // ========== 연화 선생 대화형 AI (무료·오프라인 로컬 엔진 + 서버 스텁) ==========
+  var CHAT_KEY = "sj:chat", CHAT_TOPIC_KEY = "sj:chat_topic", DM_KEY = "sj:dm_requests", CHAT_MAX = 30;
+
+  window.YeonhwaAI = {
+    available: false,
+    provider: null, // "server" once an LLM endpoint is wired — the UI needs no change
+    endpoint: null,
+    // Real server hook: return { ok: true, text: "...", evidence: ["..."] } (or a Promise of it).
+    ask: async function (msg, ctx) {
+      return { ok: false, reason: "not_available", msg: msg, ctx: ctx ? { topic: ctx.topic, hasChart: ctx.hasChart } : null };
+    }
+  };
+  window.YeonhwaDM = {
+    available: false,
+    provider: null, // "server" once PDF DM delivery is wired
+    // Real server hook: payload = { ts, kind, channel, to, lang, name, summary } → { ok: true, id }
+    request: async function (payload) {
+      return { ok: false, reason: "not_available", payload: payload };
+    }
+  };
+
+  function loadChat() {
+    try { var a = JSON.parse(LS.get(CHAT_KEY) || "[]"); S.chat = Array.isArray(a) ? a.slice(-CHAT_MAX) : []; } catch (e) { S.chat = []; }
+    S.chatTopic = LS.get(CHAT_TOPIC_KEY) || null;
+  }
+  function saveChat() {
+    try { LS.set(CHAT_KEY, JSON.stringify(S.chat.slice(-CHAT_MAX))); } catch (e) {}
+    try { if (S.chatTopic) LS.set(CHAT_TOPIC_KEY, S.chatTopic); } catch (e) {}
+  }
+
+  function topTenGods(p) {
+    var cnt = {};
+    function add(stem) { var g = SJ.tenGod(p.d.s, stem); cnt[g] = (cnt[g] || 0) + 1; }
+    add(p.d.s);
+    [p.y, p.m, p.h].forEach(function (x) { if (x) add(x.s); });
+    [p.y, p.m, p.d, p.h].forEach(function (x) { if (x) SJ.HIDDEN[x.b].forEach(function (h) { add(h); }); });
+    var arr = Object.keys(cnt).map(function (k) { return { g: +k, n: cnt[k] }; }).sort(function (a, b) { return b.n - a.n; });
+    return arr.slice(0, 2);
+  }
+  function relKey(de, te) {
+    if (te === de) return "same";
+    if (te === (de + 4) % 5) return "in";
+    if (te === (de + 1) % 5) return "out";
+    if (te === (de + 2) % 5) return "wealth";
+    return "officer";
+  }
+  var REL_KO = { same: "비겁(나와 같은 기운)", "in": "인성(나를 살려 주는 기운)", out: "식상(내가 내보내는 기운)", wealth: "재성(내가 다스리는 재물의 기운)", officer: "관성(나를 다잡는 책임의 기운)" };
+  var REL_EN = { same: "companion (same element)", "in": "resource (nurtures you)", out: "output (you express)", wealth: "wealth (you control)", officer: "officer (controls you)" };
+  var YONG_ADV_KO = [
+    "木(목)은 성장과 시작의 기운이라, 새 걸음을 떼는 쪽에 힘을 실어 주세요",
+    "火(화)는 표현과 열기의 기운이라, 마음을 솔직하게 드러낼 때 길이 열려요",
+    "土(토)는 중재와 안정의 기운이라, 꾸준함과 신뢰를 쌓는 쪽이 유리해요",
+    "金(금)은 결단과 정리의 기운이라, 미련을 정리하고 선을 긋는 판단이 힘이 돼요",
+    "水(수)는 지혜와 유연의 기운이라, 흐름에 맡기고 부드럽게 도는 것이 길이에요"
+  ];
+
+  function chatContext() {
+    var ko = S.lang === "ko";
+    var L = ko ? t : function (k) { return I18N.t("en", k); };
+    var ctx = { lang: ko ? "ko" : "en", ko: ko, L: L, hasChart: false, name: (S.profile && S.profile.name) || "", turn: 0, topic: S.chatTopic || "general" };
+    for (var i = 0; i < S.chat.length; i++) if (S.chat[i].r === "me") ctx.turn++;
+    var now = new Date();
+    var td = SJ.pillars(now.getFullYear(), now.getMonth() + 1, now.getDate(), 12, 0, false);
+    ctx.today = { s: td.d.s, b: td.d.b, h: SJ.STEMS_H[td.d.s] + SJ.BRANCHES_H[td.d.b], kr: SJ.STEMS_KR[td.d.s] + SJ.BRANCHES_KR[td.d.b] };
+    var pr = S.profile;
+    if (pr && pr.date) {
+      var ch = currentChart();
+      var f = computeToday(pr);
+      if (ch && f) {
+        var p = ch.p, an = ch.an;
+        ctx.hasChart = true; ctx.chart = ch; ctx.p = p; ctx.an = an; ctx.f = f;
+        ctx.name = pr.name || "";
+        ctx.stem = p.d.s;
+        ctx.stemH = SJ.STEMS_H[p.d.s]; ctx.stemKr = ko ? SJ.STEMS_KR[p.d.s] : SJ.STEMS_RO[p.d.s];
+        ctx.stemEl = SJ.STEM_EL[p.d.s];
+        ctx.stemElName = L(EL_KEY[ctx.stemEl]);
+        var pn = [L("p_year"), L("p_month"), L("p_day"), L("p_hour")], arr = [p.y, p.m, p.d, p.h], ptxt = [];
+        for (var j = 0; j < 4; j++) ptxt.push(pn[j] + " " + (arr[j] ? SJ.STEMS_H[arr[j].s] + SJ.BRANCHES_H[arr[j].b] : (ko ? "미상" : "unknown")));
+        ctx.pillarsText = ptxt.join(" · ");
+        ctx.counts = an.counts;
+        var ct = [], maxI = 0, zero = [];
+        for (var e = 0; e < 5; e++) {
+          ct.push(L(EL_KEY[e]) + " " + an.counts[e]);
+          if (an.counts[e] > an.counts[maxI]) maxI = e;
+          if (an.counts[e] === 0) zero.push(L(EL_KEY[e]));
+        }
+        ctx.countText = ct.join(" · ");
+        ctx.mostEl = L(EL_KEY[maxI]); ctx.zeroEl = zero.join(", ");
+        ctx.strong = an.strong; ctx.ratio = an.ratio;
+        ctx.strongWord = an.strong ? L("lbl_strong") : L("lbl_weak");
+        ctx.yong = an.yong; ctx.hui = an.hui;
+        ctx.yongName = L(EL_KEY[an.yong]); ctx.huiName = L(EL_KEY[an.hui]);
+        ctx.tenGods = topTenGods(p).map(function (x) { return { name: L("tg" + x.g), n: x.n }; });
+        ctx.tenGodsText = ctx.tenGods.map(function (x) { return x.name + " " + x.n; }).join(", ");
+        var age = calcAge(pr) || 0; ctx.age = age;
+        for (var d = 0; d < an.daeun.length; d++) if (age >= an.daeun[d].from && age <= an.daeun[d].to) ctx.daeun = an.daeun[d];
+        if (!ctx.daeun) ctx.daeun = an.daeun[0];
+        ctx.daeunText = SJ.STEMS_H[ctx.daeun.s] + SJ.BRANCHES_H[ctx.daeun.b] + " (" + ctx.daeun.from + "–" + ctx.daeun.to + (ko ? "세" : "y") + ")";
+        ctx.daeunGod = L("tg" + SJ.tenGod(p.d.s, ctx.daeun.s));
+        ctx.todayRelKey = relKey(ctx.stemEl, SJ.STEM_EL[ctx.today.s]);
+        ctx.todayRel = ko ? REL_KO[ctx.todayRelKey] : REL_EN[ctx.todayRelKey];
+        ctx.todayBranchElName = L(EL_KEY[SJ.BRANCH_EL[ctx.today.b]]);
+        ctx.fb = L("fb" + f.band);
+        var colors = splitList("colors"), dirs = splitList("dirs");
+        ctx.color = colors[f.colorIdx] || ""; ctx.number = f.number; ctx.dir = dirs[f.dirIdx] || "";
+        ctx.todayScore = f.total;
+        ctx.dayGod = L("dm" + p.d.s + "t"); ctx.dayDesc = L("dm" + p.d.s + "d");
+      }
+    }
+    if (!ctx.hasChart) {
+      var hb0 = hashStr(todayKey() + "|" + ctx.today.h);
+      var nb0 = hb0 % 5;
+      ctx.fb = L("fb" + nb0);
+      ctx.todayScore = [88, 74, 60, 46, 33][nb0] + (hb0 % 7) - 3;
+    }
+    return ctx;
+  }
+
+  function chatEvidence(ctx) {
+    var ev = [];
+    var L = ctx.L || t;
+    if (ctx.hasChart) {
+      ev.push(L("day_master") + " " + ctx.stemH + "·" + ctx.stemElName);
+      ev.push(ctx.strongWord + " " + ctx.ratio + "%");
+      ev.push(L("lbl_yongsin") + " " + ctx.yongName);
+      ev.push(L("lbl_huisin") + " " + ctx.huiName);
+      ev.push((ctx.tenGods[0] ? ctx.tenGods[0].name : "") + (ctx.tenGods[1] ? "·" + ctx.tenGods[1].name : ""));
+      ev.push(L("lbl_daeun") + " " + ctx.daeunText);
+      ev.push(L("today_ganji") + " " + ctx.today.h + "→" + ctx.todayRel.split("(")[0]);
+    } else {
+      ev.push(L("today_ganji") + " " + ctx.today.h);
+    }
+    ev.push(aiLabel("today") + " " + ctx.todayScore + aiLabel("pts"));
+    return ev.filter(function (x) { return x && String(x).trim(); });
+  }
+
+  function chartCite(ctx) {
+    if (!ctx.hasChart) return aiLabel("noChart");
+    if (ctx.ko) {
+      return "사주를 같이 놓고 보면, 사주팔자는 " + ctx.pillarsText + "이고 일간은 " + ctx.stemH + "(" + ctx.stemKr + "·" + ctx.stemElName + ")예요. " +
+        "오행 분포는 " + ctx.countText + "이라 " + ctx.mostEl + " 기운이 가장 많고" + (ctx.zeroEl ? " " + ctx.zeroEl + " 기운은 비어 있어요." : ".") + " " +
+        "신강·신약은 " + ctx.strongWord + " " + ctx.ratio + "%로 " + (ctx.strong ? "기운이 넉넉한 편" : "기운을 채워 주는 편이 좋은 사주") + "이고, " +
+        "용신은 " + ctx.yongName + ", 희신은 " + ctx.huiName + "이에요. 주요 십신은 " + ctx.tenGodsText + "이며, " +
+        "지금 " + ctx.age + "세는 " + ctx.daeunText + " " + ctx.daeunGod + " 대운이에요.";
+    }
+    return "Your four pillars are " + ctx.pillarsText + "; your day master is " + ctx.stemH + " (" + ctx.stemElName + "). " +
+      "Elements: " + ctx.countText + " — " + ctx.mostEl + " is strongest" + (ctx.zeroEl ? ", " + ctx.zeroEl + " is empty" : "") + ". " +
+      "You are " + ctx.strongWord + " at " + ctx.ratio + "%. Useful element (yongsin): " + ctx.yongName + "; noble (huisin): " + ctx.huiName + ". " +
+      "Main ten gods: " + ctx.tenGodsText + ". Current Daeun: " + ctx.daeunText + " (" + ctx.daeunGod + ").";
+  }
+  function todayCite(ctx) {
+    if (ctx.hasChart) {
+      if (ctx.ko) return "오늘은 " + ctx.today.h + "(" + ctx.today.kr + ") 일진으로, 일간 " + ctx.stemH + "에게 " + ctx.todayRel + "으로 작용해요. 오늘 점수는 " + ctx.todayScore + "점 — " + ctx.fb + " 행운의 색은 " + ctx.color + ", 숫자 " + ctx.number + ", 방향은 " + ctx.dir + "이에요.";
+      return "Today is " + ctx.today.h + " (" + ctx.today.kr + ") day, acting as " + ctx.todayRel + " on your day master " + ctx.stemH + ". Today's score is " + ctx.todayScore + "/100 — " + ctx.fb + " Lucky color " + ctx.color + ", number " + ctx.number + ", direction " + ctx.dir + ".";
+    }
+    if (ctx.ko) return "오늘은 " + ctx.today.h + "(" + ctx.today.kr + ") 일진이에요. 오늘의 기운은 " + ctx.fb;
+    return "Today is " + ctx.today.h + " (" + ctx.today.kr + ") day. Today's energy: " + ctx.fb;
+  }
+  function yongAdvice(ctx) {
+    if (ctx.ko) return "그래서 지금은 " + YONG_ADV_KO[ctx.yong] + ". " + (ctx.strong ? "신강한 사주라 내 기운을 밖으로 나눠 쓰는 편이 좋아요." : "신약한 사주라 나를 채워 주는 사람과 환경을 가까이 두는 게 좋아요.") + " 희신 " + ctx.huiName + " 기운을 곁들이면 더 수월해요.";
+    return "So lean on " + ctx.yongName + ": " + (ctx.strong ? "your strong chart does best when you share your energy outward." : "your gentle chart does best when you keep supportive people and places close.") + " Add a little " + ctx.huiName + " too.";
+  }
+
+  var CHAT_RULES = [
+    ["reunion", /재회|헤어|이별|전남친|전여친|다시\s*만|돌아|미련|놓아|그만\s*만나|\bex\b|reunion|break\s?up|get back/i],
+    ["marriage", /결혼|프로포즈|상견례|배우자|신부|신랑|marriage|wedding|propose/i],
+    ["feel", /속마음|어떻게\s*생각|관심|연락|진심|속을\s*알|좋아하나|마음이\s*있|feelings?|does (?:he|she) like|their heart/i],
+    ["love", /연애|썸|짝사랑|고백|호감|데이트|남자친구|여자친구|남친|여친|좋아하는\s*사람|인연|love|crush|dating|boyfriend|girlfriend/i],
+    ["money", /재물|돈|수입|월급|투자|사업|부업|수익|금전|빚|저축|money|wealth|income|invest|salary|debt/i],
+    ["work", /이직|직장|회사|커리어|진로|취업|면접|승진|업무|일이|일은|일터|\bjob\b|career|\bwork\b|interview|promotion|quit/i],
+    ["health", /건강|아프|몸이|몸은|잠이|불면|피곤|다이어트|기력|health|sick|sleep|tired|diet/i],
+    ["exam", /시험|공부|합격|자격증|입시|대학|성적|\bexam\b|study|pass\b|\btest\b/i],
+    ["anxiety", /불안|걱정|초조|힘들|우울|외로|지쳐|무서|답답|anxious|worried|depress|lonely/i],
+    ["compat", /궁합|잘\s*맞|어울|상극|compat|match\b/i],
+    ["today", /오늘|운세|기운|행운|로또|today|fortune|luck/i]
+  ];
+  function chatTopic(msg) {
+    var s = String(msg || "");
+    for (var i = 0; i < CHAT_RULES.length; i++) if (CHAT_RULES[i][1].test(s)) return CHAT_RULES[i][0];
+    return "general";
+  }
+  var CHAT_FOLLOW_RE = /^(더|좀\s*더|자세|왜|어떻게|그래서|그리고|계속|구체|그럼|무슨\s*뜻|more|why|how|and\b|go on|in detail)/i;
+
+  var CHAT_KO = {
+    reunion: {
+      p: [
+        "헤어진 뒤의 미련은 이상하게 오래 남아요. 하지만 재회는 그리움의 크기보다 '무엇이 달라졌는가'에서 답이 나와요.",
+        "먼저 돌아서는 사람보다, 먼저 자기 안을 정리한 사람이 다시 만나게 되기 쉬워요. 지금은 감정의 파도가 가라앉기를 기다려 보세요.",
+        "끝난 인연인지 다시 이어질 인연인지는 서두르지 않을 때 더 또렷해져요. 당장의 연락보다 내 마음의 진심을 먼저 확인해 보세요."
+      ],
+      q: ["헤어진 지 얼마나 되셨는지 들려주시겠어요?", "다시 만나고 싶은 마음과 두려운 마음 중 어느 쪽이 더 큰가요?"],
+      d: "재회운은 상대의 마음보다 내 일간의 기운이 안정될 때 열려요. 그 사람에게 다시 연락하기 전에, 내가 바라는 관계의 모습을 세 줄로 적어 보시면 훨씬 또렷해집니다."
+    },
+    marriage: {
+      p: [
+        "결혼은 감정의 높이보다 생활의 리듬이 맞는지가 오래 버티게 해요.",
+        "약속을 앞두고 있다면, 말하지 않은 기대를 서로 확인하는 것만으로도 절반은 풀려요.",
+        "좋은 배우자는 화려한 사람보다, 나의 약한 모습을 편하게 볼 수 있는 사람이에요."
+      ],
+      q: ["지금 결혼을 생각하는 단계인지, 아니면 그 사람이 자꾸 고민되는 건지 말해 주시겠어요?"],
+      d: "결혼 시기는 대운이 바뀌는 해에 크게 흔들려요. 지금 대운의 십신이 무엇인지에 따라 '만나는 운'과 '정착하는 운'을 나눠서 보시면 좋습니다."
+    },
+    feel: {
+      p: [
+        "그 사람의 속마음은 말보다 '먼저 연락하는 빈도'와 '약속을 지키는 태도'에 더 잘 드러나요.",
+        "상대가 마음을 정하지 못한 상태라면, 재촉하는 질문보다 편안한 자리가 마음을 열어요.",
+        "눈앞의 설렘과 오래가는 인연은 다를 수 있어요. 상대가 나와 있을 때 편안함을 느끼는지부터 살펴보세요."
+      ],
+      q: ["그 사람이 최근에 어떤 말이나 행동을 했는지 들려주시겠어요?", "그 사람과는 만난 지 얼마나 되셨나요?"],
+      d: "상대의 속마음은 내 사주의 관성(나를 다잡는 기운)과 재성(내가 다스리는 기운)에 비춰 보면 읽혀요. 상대가 나에게 편안함을 주는지, 긴장을 주는지 떠올려 보시면 답이 보입니다."
+    },
+    love: {
+      p: [
+        "좋아하는 마음이 생기면 상대의 말 한마디를 자꾸 곱씹게 되지요. 지금은 마음의 온도를 재촉하지 않고, 가벼운 안부 한 번으로 문을 두드리는 편이 좋아요.",
+        "썸은 서두르면 온기가 식고, 기다리기만 하면 흐지부지되기 쉬워요. 이번 주에는 짧지만 분명한 표현 한 번을 건네보세요.",
+        "마음이 가는 사람이 있다는 건 내 안의 기운이 밖을 향해 열려 있다는 뜻이에요. 작은 약속 하나를 만들어 보는 게 좋아요."
+      ],
+      q: ["그 사람과 최근에 어떤 일이 있었는지 조금 더 들려주시겠어요?", "두 사람의 만남이 언제부터였는지도 알려 주시면 더 짚어 드릴게요."],
+      d: "연애운은 내 사주의 관성·재성 기운이 살아날 때 진해져요. 상대에게 내 인성(나를 살려 주는 기운)을 먼저 건네면 흐름이 부드러워집니다."
+    },
+    money: {
+      p: [
+        "재물운은 한 번에 크게 들어오기보다, 새는 곳을 막는 데서 먼저 트여요.",
+        "돈이 안 모이는 때일수록 충동 지출보다 고정 지출을 한 번 점검하는 게 효과가 커요.",
+        "투자나 부업은 남의 이야기보다 내가 감당할 수 있는 손실의 크기를 먼저 정해 두는 게 중요해요."
+      ],
+      q: ["지금 고민이 모으는 돈인지, 굴리는 돈인지 알려 주시면 그쪽으로 짚어 드릴게요."],
+      d: "재물은 내가 다스리는 재성(편재·정재)의 기운이 얼마나 살아 있는지로 봐요. 지금 대운의 십신과 용신의 기운을 함께 보면 돈의 문이 어디서 열리는지 보입니다."
+    },
+    work: {
+      p: [
+        "일의 흐름이 막혀 있을 때는 더 세게 밀기보다, 내가 잘하는 일을 다시 확인하는 게 먼저예요.",
+        "이직이나 진로는 불편함이 얼마나 큰지보다, 옮긴 뒤 내가 원하는 것이 무엇인지가 결정을 좌우해요.",
+        "직장에서의 관계는 실력보다 '신뢰의 반복'에서 쌓여요. 이번 주에는 맡은 일 하나를 눈에 띄게 마무리해 보세요."
+      ],
+      q: ["지금 다니는 곳에서 가장 답답한 부분이 무엇인지 들려주시겠어요?"],
+      d: "일은 관성(나를 다잡는 책임의 기운)과 식상(내가 내보내는 기운)의 균형에서 풀려요. 책임만 많은 때는 식상으로 숨통을 틔우고, 표현만 많은 때는 관성으로 뼈대를 세우면 좋습니다."
+    },
+    health: {
+      p: [
+        "몸의 기운이 떨어져 있을 때는 의지보다 잠의 시간이 먼저예요.",
+        "가슴이 답답하거나 잠이 얕아졌다면, 일정을 줄이는 대신 마음에 쌓인 말을 꺼내 놓는 것도 좋아요.",
+        "무리한 다이어트보다 물 한 잔과 산책 한 번이 기운의 균형을 되살려요."
+      ],
+      q: ["요즘 잠은 몇 시간 주무시고, 가장 힘든 시간대는 언제인지 들려주시겠어요?"],
+      d: "몸이 보내는 신호는 오행의 치우침으로도 읽혀요. 부족한 오행의 기운을 채우는 생활 습관이 회복의 지름길입니다. 다만 아픈 곳이 있으면 꼭 병원 진료를 먼저 받으세요."
+    },
+    exam: {
+      p: [
+        "시험 운은 머리가 좋은 날보다, 꾸준히 자리를 지킨 날에 실려 와요.",
+        "합격을 바라는 마음이 클수록 하루의 범위를 작게 쪼개 보세요. 작은 완료가 자신감을 되살려요.",
+        "긴장이 심한 날에는 새로운 문제보다 익숙한 문제를 다시 푸는 것이 기운을 안정시켜요."
+      ],
+      q: ["어떤 시험을 준비 중이신지 들려주시겠어요?"],
+      d: "시험운은 인성(나를 살려 주는 기운)이 살아날 때 강해져요. 시험 날의 일진이 내 일간을 살려 주는지도 함께 봐 드릴게요."
+    },
+    anxiety: {
+      p: [
+        "마음이 불안할 때는 미래를 한꺼번에 보려 해서 그렇습니다. 오늘 해야 할 일 하나만 정해 보세요.",
+        "격려보다는 먼저 숨을 고르는 편이 좋아요. 지금의 감정은 지나가는 날씨와 같습니다.",
+        "혼자 감당하기 버거울 때는 믿을 수 있는 사람에게 말하는 것만으로도 무게가 절반이 돼요."
+      ],
+      q: ["어떤 일이 가장 마음을 무겁게 하는지 조금만 더 말해 주시겠어요?"],
+      d: "불안은 기운의 흐름이 막혀 있다는 신호이기도 해요. 용신의 기운을 일상에 작게라도 들여놓으면 마음의 물길이 트입니다."
+    },
+    compat: {
+      p: [
+        "궁합은 점수보다 서로의 다름을 어떻게 다루는지가 더 중요해요.",
+        "맞는 정도는 타고난 기운보다 함께 만드는 습관에서 자라요.",
+        "서로의 부족한 오행을 채워 주는 사이가 오래가는 궁합이에요."
+      ],
+      q: ["궁합을 볼 상대의 생년월일도 알려 주시면 '궁합' 버튼으로 더 자세히 볼 수 있어요."],
+      d: "궁합은 두 사람의 일간 오행 관계와 일지(배우자 자리)의 합·충으로 봐요. 같은 기운이 많으면 편하지만, 서로 다른 기운이 채워 줄 때 더 오래가는 경우도 있습니다."
+    },
+    today: {
+      p: [
+        "오늘 하루는 큰 무리 없이 흐릅니다. 무리한 결정보다 평소 하던 일을 단단히 하기 좋은 날이에요.",
+        "오늘은 말의 속도보다 한 박자 쉬어가는 편이 복을 불러요.",
+        "오늘은 작은 약속 하나를 지키는 것만으로도 기운이 올라갑니다."
+      ],
+      q: ["오늘 하루 특별히 결정해야 할 일이 있으신가요?"],
+      d: "오늘의 운은 오늘 일진의 천간·지지가 내 일간과 어떤 관계(비겁·식상·재성·관성·인성)를 맺는지로 봐요. 그 관계에 맞춰 말과 행동의 속도를 조절하면 좋습니다."
+    },
+    general: {
+      p: [
+        "적어 주신 마음 잘 보았어요. 질문이 조금 넓지만, 지금의 흐름을 같이 짚어 드릴게요.",
+        "말해 주신 이야기, 결론부터 말씀드리면 크게 흔들리는 기운은 아니에요.",
+        "지금 마음에 걸리는 것이 있다는 것만으로도 이미 절반은 정리된 거예요."
+      ],
+      q: ["혹시 마음에 걸리는 게 연애인지, 일인지, 돈인지 말해 주시면 그쪽으로 더 깊이 봐 드릴게요.", "조금 더 구체적으로 어떤 점이 궁금하신지 말해 주시겠어요?"],
+      d: "질문을 연애·재물·일·건강 중 하나로 좁혀 주시면, 그 자리에 해당하는 십신과 오늘 일진을 함께 놓고 더 분명하게 짚어 드릴 수 있어요."
+    }
+  };
+  var CHAT_EN = {
+    reunion: { p: ["Longing lingers after a break-up, but reunion answers come from what has changed, not how much you miss them.", "Wait for the emotional tide to settle before reaching out."], q: ["How long has it been since you parted?"], d: "Reunion luck opens when your own day master is steady; write down what you want the relationship to look like before you text." },
+    marriage: { p: ["Marriage lasts when daily rhythms match more than excitement does.", "Say the expectations you have not spoken aloud."], q: ["Are you thinking of marriage, or is this person simply on your mind?"], d: "Marriage timing shifts when the Daeun changes; look at which ten god the current Daeun carries." },
+    feel: { p: ["Their feelings show more in how often they reach out first than in what they say.", "Warmth opens a hesitant heart better than pressure."], q: ["What did they say or do recently?"], d: "Read their heart against your officer and wealth stars: comfort draws people closer than tension." },
+    love: { p: ["When you like someone, you replay every word. Do not rush the temperature; a light hello opens the door.", "A short, clear expression this week works better than waiting."], q: ["What happened between you two recently?"], d: "Love luck strengthens when your officer and wealth stars are alive; offer your resource energy first." },
+    money: { p: ["Wealth opens first by stopping leaks, not by a windfall.", "Check fixed costs before chasing a new investment."], q: ["Are you trying to save money or grow it?"], d: "Wealth is your wealth star (pianjae · jeongjae); look at it with your useful element and current Daeun." },
+    work: { p: ["When work stalls, confirm what you do best before pushing harder.", "A move depends on what you want after it, not only how uncomfortable things are now."], q: ["What is the most frustrating part of your current workplace?"], d: "Work balances the officer star (responsibility) and output star (expression); strengthen whichever is thin." },
+    health: { p: ["When energy drops, sleep comes before willpower.", "A glass of water and a short walk restore balance better than a harsh diet."], q: ["How many hours do you sleep lately?"], d: "The body's signals follow imbalances in the five elements. If you feel pain, see a doctor first." },
+    exam: { p: ["Exam luck rides on steady days more than brilliant ones.", "Break the day into small completions to rebuild confidence."], q: ["Which exam are you preparing for?"], d: "Exam luck grows when your resource star is alive; check how today's almanac supports your day master." },
+    anxiety: { p: ["Anxiety comes from seeing all of the future at once. Pick one thing for today.", "Breathe first; this feeling is weather passing through."], q: ["What weighs on your heart the most?"], d: "Anxiety is a sign that energy is blocked; bring a little of your useful element into the day." },
+    compat: { p: ["Compatibility is less about the score and more about how you handle differences.", "A pair that fills each other's missing element lasts long."], q: ["Share their birth date and tap the Compatibility button for a detailed reading."], d: "Compatibility reads the relation of two day masters and the spouse palace (day branch) harmony or clash." },
+    today: { p: ["Today flows without big obstacles; steady routine beats a bold decision.", "Pausing one beat before speaking brings luck today."], q: ["Is there a decision you must make today?"], d: "Today's luck depends on how today's stem and branch relate to your day master." },
+    general: { p: ["I have read what you wrote. The flow is not badly shaken.", "You have already half-sorted it by naming what weighs on you."], q: ["Is it love, work, or money that is on your mind?"], d: "Narrow it to love, money, work or health and I can point to the exact ten god and today's almanac." }
+  };
+  function pickOne(arr, seed) { return arr[Math.abs(seed) % arr.length]; }
+
+  function yeonhwaLocalReply(msg, ctx, follow) {
+    var topic = ctx.topic || "general";
+    var h = hashStr(String(msg) + "|" + (ctx.turn || 0) + "|" + topic);
+    var out = [];
+    if (ctx.ko) {
+      var T = CHAT_KO[topic] || CHAT_KO.general;
+      out.push((ctx.turn <= 1 ? "어서 오세요" : "또 뵙네요") + (ctx.name ? ", " + ctx.name + "님." : ".") + (ctx.turn <= 1 ? " 연화가 따뜻한 연꽃차를 한 잔 올릴게요." : " 오늘 하루는 어떠셨어요?"));
+      out.push(pickOne(T.p, h));
+      if (follow && T.d) out.push("조금 더 깊이 말씀드리면, " + T.d);
+      out.push(chartCite(ctx));
+      out.push(todayCite(ctx));
+      if (ctx.hasChart) out.push(yongAdvice(ctx));
+      out.push(pickOne(T.q, h >> 3));
+      return { text: out.join("\n\n"), ev: chatEvidence(ctx) };
+    }
+    var E = CHAT_EN[topic] || CHAT_EN.general;
+    out.push((ctx.turn <= 1 ? "Welcome" : "Welcome back") + (ctx.name ? ", " + ctx.name : "") + ".");
+    out.push(pickOne(E.p, h));
+    if (follow && E.d) out.push("In more depth: " + E.d);
+    out.push(chartCite(ctx));
+    out.push(todayCite(ctx));
+    if (ctx.hasChart) out.push(yongAdvice(ctx));
+    out.push(pickOne(E.q, h >> 3));
+    return { text: out.join("\n\n"), ev: chatEvidence(ctx) };
+  }
+
+  function pushChat(role, text, ev) {
+    S.chat.push({ r: role, t: text, ts: Date.now(), ev: ev || null });
+    if (S.chat.length > CHAT_MAX) S.chat = S.chat.slice(-CHAT_MAX);
+    saveChat();
+  }
+  function renderChatStatic() {
+    var ttl = $("#chatTitle"); if (ttl) ttl.textContent = aiLabel("chatTitle");
+    var nb = $("#chatNew"); if (nb) nb.textContent = aiLabel("chatNew");
+    var inp = $("#chatInput"); if (inp) inp.placeholder = aiLabel("ph");
+    var sb = $("#chatSend"); if (sb) sb.textContent = aiLabel("send");
+    var chips = $("#chatChips");
+    if (chips) chips.innerHTML = aiLabel("chips").map(function (l, i) { return '<button type="button" class="cchip" data-chip="' + i + '">' + esc(l) + '</button>'; }).join("");
+    var sum = $("#chatSum");
+    if (sum) sum.innerHTML = summaryBadge("chat") || ('<div class="sumcard" style="border-style:dashed"><p class="sum-line" style="margin-bottom:8px">' + esc(aiLabel("noChart")) + '</p><div class="chips"><button type="button" class="btn gold sm" data-go="chart">' + esc(aiLabel("goChart")) + '</button></div></div>');
+  }
+  function renderChat() {
+    var log = $("#chatLog"); if (!log) return;
+    var html = '<div class="chat-row her"><div class="chat-av" aria-hidden="true">🌸</div><div class="cbub">' + esc(aiLabel("intro")) + '</div></div>';
+    for (var i = 0; i < S.chat.length; i++) {
+      var m = S.chat[i];
+      if (m.r === "me") { html += '<div class="chat-row me"><div class="chat-av" aria-hidden="true">🙂</div><div class="cbub">' + esc(m.t) + '</div></div>'; continue; }
+      html += '<div class="chat-row her"><div class="chat-av" aria-hidden="true">🌸</div><div class="cbub">' + esc(m.t);
+      if (m.ev && m.ev.length) html += '<span class="ev">' + m.ev.map(function (x) { return '<i>' + esc(x) + '</i>'; }).join("") + '</span>';
+      html += '</div></div>';
+    }
+    log.innerHTML = html;
+    log.scrollTop = log.scrollHeight;
+    renderChatStatic();
+  }
+  function sendChat(raw) {
+    var text = String(raw == null ? "" : raw).trim();
+    if (!text) return;
+    var follow = !!(S.chatTopic && CHAT_FOLLOW_RE.test(text));
+    pushChat("me", text, null);
+    var topic = chatTopic(text);
+    if (topic === "general" && follow) topic = S.chatTopic;
+    S.chatTopic = topic;
+    saveChat();
+    renderChat();
+    var ctx = chatContext();
+    var log = $("#chatLog");
+    if (log) {
+      var typ = document.createElement("div");
+      typ.className = "chat-row her"; typ.id = "chatTyping";
+      typ.innerHTML = '<div class="chat-av" aria-hidden="true">🌸</div><div class="cbub">' + esc(aiLabel("thinking")) + '</div>';
+      log.appendChild(typ); log.scrollTop = log.scrollHeight;
+    }
+    var p = null;
+    if (window.YeonhwaAI && window.YeonhwaAI.available && typeof window.YeonhwaAI.ask === "function") {
+      try { p = Promise.resolve(window.YeonhwaAI.ask(text, ctx)); } catch (e) { p = null; }
+    }
+    if (!p) p = Promise.resolve(null);
+    p.then(function (r) { return (r && r.text) ? { text: r.text, ev: r.evidence || r.ev || null } : yeonhwaLocalReply(text, ctx, follow); })
+      .catch(function () { return yeonhwaLocalReply(text, ctx, follow); })
+      .then(function (rep) {
+        setTimeout(function () {
+          var te = $("#chatTyping"); if (te && te.parentNode) te.parentNode.removeChild(te);
+          pushChat("her", rep.text, rep.ev);
+          renderChat();
+        }, 350);
+      });
+  }
+  function resetChat() {
+    S.chat = []; S.chatTopic = null;
+    try { LS.del(CHAT_KEY); LS.del(CHAT_TOPIC_KEY); } catch (e) {}
+    renderChat();
+    toast(t("saved"));
+  }
+
+  // ========== PDF 자동 DM 발송 신청 (스텁 + 정직 안내) ==========
+  var dmState = { kind: "today", channel: "email" };
+  function dmChannelIdx(v) { return v === "threads" ? 1 : (v === "instagram" ? 2 : 0); }
+  function updateDmLabels() {
+    var ttl = $("#dmTitle"); if (ttl) ttl.textContent = aiLabel("dmTitle");
+    var note = $("#dmNote"); if (note) note.textContent = aiLabel("dmNote");
+    var cl = $("#dmClose"); if (cl) cl.textContent = aiLabel("dmClose");
+    var sub = $("#dmSubmit"); if (sub) sub.textContent = aiLabel("dmSubmit");
+    var ch = aiLabel("dmChannels");
+    $$("#dmChannel button").forEach(function (b) { var i = +b.getAttribute("data-i"); if (ch[i]) b.textContent = ch[i]; });
+    var lab = $("#dmToLabel"); if (lab) lab.textContent = aiLabel("dmToLabel");
+    var to = $("#dmTo"); if (to) to.placeholder = aiLabel("dmPh")[dmChannelIdx(dmState.channel)];
+  }
+  function openDm(kind) {
+    dmState.kind = kind || "today";
+    dmState.channel = "email";
+    setSeg("#dmChannel", "email");
+    var to = $("#dmTo"); if (to) to.value = "";
+    var res = $("#dmResult"); if (res) { res.textContent = ""; res.style.color = ""; }
+    updateDmLabels();
+    $("#dmModal").classList.remove("hidden");
+    setTimeout(function () { try { $("#dmTo").focus(); } catch (e) {} }, 60);
+  }
+  function closeDm() { $("#dmModal").classList.add("hidden"); }
+  function dmSummary(kind) {
+    if (kind === "chat") {
+      var last = "";
+      for (var i = S.chat.length - 1; i >= 0; i--) if (S.chat[i].r === "her") { last = S.chat[i].t; break; }
+      return (S.chat.length + "건 상담 · " + String(last).replace(/\n+/g, " ").slice(0, 160));
+    }
+    var pr = S.profile;
+    if (!pr || !pr.date) return "";
+    var ch = currentChart(); if (!ch) return "";
+    var f = computeToday(pr); if (!f) return "";
+    if (kind === "saju") return "일간 " + SJ.STEMS_H[ch.p.d.s] + " · " + (ch.an.strong ? t("lbl_strong") : t("lbl_weak")) + " " + ch.an.ratio + "% · " + t("lbl_yongsin") + " " + t(EL_KEY[ch.an.yong]);
+    return t("total_score") + " " + f.total + " · " + t("fb" + f.band);
+  }
+  function submitDm() {
+    var toEl = $("#dmTo"), res = $("#dmResult");
+    var to = toEl ? toEl.value.trim() : "";
+    if (!to) { if (res) res.textContent = aiLabel("dmNeed"); return; }
+    var payload = { ts: Date.now(), kind: dmState.kind, channel: dmState.channel, to: to, lang: S.lang, name: (S.profile && S.profile.name) || "", summary: dmSummary(dmState.kind) };
+    var done = function (sent) {
+      payload.sent = !!(sent && sent.ok);
+      var arr = [];
+      try { arr = JSON.parse(LS.get(DM_KEY) || "[]"); if (!Array.isArray(arr)) arr = []; } catch (e) { arr = []; }
+      arr.push(payload); if (arr.length > 20) arr = arr.slice(-20);
+      try { LS.set(DM_KEY, JSON.stringify(arr)); } catch (e) {}
+      var msg = aiLabel("dmDone");
+      if (res) { res.textContent = msg; res.style.color = "var(--gold-2)"; }
+      toast(msg);
+    };
+    if (window.YeonhwaDM && window.YeonhwaDM.available && typeof window.YeonhwaDM.request === "function") {
+      Promise.resolve(window.YeonhwaDM.request(payload)).then(done).catch(function () { done(null); });
+    } else done(null);
   }
 
   // ---------- compatibility ----------
@@ -1336,6 +1949,17 @@ window.SJ = SJ;
       body += '<h2>' + e(t('compat_good')) + '</h2><p>' + e(I18N.t(S.lang, 'cg' + r.gi)) + '</p>';
       body += '<h2>' + e(t('compat_caution')) + '</h2><p>' + e(I18N.t(S.lang, 'cc' + r.ci)) + '</p>';
       body += '<h2>' + e(t('compat_tips')) + '</h2><p>' + e(I18N.t(S.lang, 'ct' + r.ti)) + '</p>';
+    } else if (kind === 'chat') {
+      body += '<h1>' + e(t('master')) + ' · ' + e(t('qAsk')) + '</h1>';
+      body += '<p class="muted">' + e(dt) + '</p>';
+      if (S.profile && S.profile.date) {
+        var chc = currentChart();
+        if (chc) body += '<p><b>' + e(t('day_master')) + ':</b> ' + SJ.STEMS_H[chc.p.d.s] + ' ' + e(t('dm' + chc.p.d.s + 't')) + ' · ' + e(chc.an.strong ? t('lbl_strong') : t('lbl_weak')) + ' ' + chc.an.ratio + '% · ' + e(t('lbl_yongsin')) + ': ' + e(t(EL_KEY[chc.an.yong])) + '</p>';
+      }
+      for (var ci = 0; ci < S.chat.length; ci++) {
+        var cm = S.chat[ci];
+        body += '<p><b>' + e(cm.r === 'me' ? ((S.profile && S.profile.name) || 'Me') : t('master')) + ':</b> ' + e(cm.t).replace(/\n/g, '<br>') + '</p>';
+      }
     } else if (S.profile) {
       var f = computeToday(S.profile);
       if (!f) return null;
@@ -1373,7 +1997,7 @@ window.SJ = SJ;
       toast(t('saved'));
     } catch (err) { doPrint(kind); }
   }
-  function doAutoSend() { toast(t('autoSendNote')); }
+  function doAutoSend(kind) { openDm(kind); }
 
   // ---------- billing stub (Play Billing hook point) ----------
   window.SajuBilling = {
@@ -1477,9 +2101,10 @@ window.SJ = SJ;
       var act = ev.target.closest('[data-act]');
       if (act) {
         var kind = act.getAttribute('data-kind'), a = act.getAttribute('data-act');
-        if (a === 'print') doPrint(kind === 'compat' ? 'compat' : (kind === 'saju' ? 'saju' : 'today'));
-        else if (a === 'download') doDownload(kind === 'compat' ? 'compat' : (kind === 'saju' ? 'saju' : 'today'));
-        else doAutoSend();
+        var rk = kind === 'compat' ? 'compat' : (kind === 'saju' ? 'saju' : (kind === 'chat' ? 'chat' : 'today'));
+        if (a === 'print') doPrint(rk);
+        else if (a === 'download') doDownload(rk);
+        else doAutoSend(rk);
         return;
       }
       var hv = ev.target.closest('[data-hview]');
@@ -1519,6 +2144,14 @@ window.SJ = SJ;
     document.addEventListener('change', function (ev) {
       if (ev.target && ev.target.id === 'cbUnknown') { var ti = $("#cbTime"); if (ti) ti.disabled = ev.target.checked; }
     });
+    // chat & DM request
+    $("#chatForm").addEventListener('submit', function (ev) { ev.preventDefault(); var el = $("#chatInput"); var v = el ? el.value : ''; if (el) el.value = ''; sendChat(v); });
+    $("#chatNew").addEventListener('click', resetChat);
+    $("#chatChips").addEventListener('click', function (ev) { var b = ev.target.closest('[data-chip]'); if (!b) return; var i = +b.getAttribute('data-chip'); var m = aiLabel('chipMsgs')[i]; if (m) sendChat(m); });
+    $("#dmClose").addEventListener('click', closeDm);
+    $("#dmModal").addEventListener('click', function (ev) { if (ev.target === $("#dmModal")) closeDm(); });
+    $("#dmChannel").addEventListener('click', function (ev) { var b = ev.target.closest('button[data-v]'); if (!b) return; setSeg('#dmChannel', b.getAttribute('data-v')); dmState.channel = b.getAttribute('data-v'); updateDmLabels(); });
+    $("#dmSubmit").addEventListener('click', submitDm);
   }
 
   function goQuick(kind) {

@@ -2,7 +2,7 @@
   "id": "com.sajuhanjan.app",
   "name": "달차당 — DalChaDang: Korean Fortune & Saju",
   "short_name": "달차당",
-  "description": "Korean Saju (Four Pillars) & Manseryeok almanac, Myeongri reading (Ten Gods, 12 Life Stages, Daeun), daily fortune and compatibility. 124-language world edition with RTL support.",
+  "description": "Korean Saju (Four Pillars) & Manseryeok almanac, Myeongri reading (Ten Gods, 12 Life Stages, Daeun), daily fortune and compatibility. 128-language world edition with RTL support.",
   "lang": "ko",
   "dir": "auto",
   "start_url": "./index.html",
@@ -17,25 +17,25 @@
   ],
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-192.png",
+      "src": "icons/icon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "./icons/icon-maskable-512.png",
+      "src": "icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -48,7 +48,7 @@
       "url": "./index.html?tab=today",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]
@@ -59,7 +59,7 @@
       "url": "./index.html?tab=chart",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "icons/icon-192.png",
           "sizes": "192x192"
         }
       ]

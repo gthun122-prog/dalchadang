@@ -1,5 +1,5 @@
 /* DalChaDang (달차당) — offline cache service worker */
-var CACHE = "dalchadang-v1";
+var CACHE = "dalchadang-v2";
 var ASSETS = [
   "./",
   "./index.html",
