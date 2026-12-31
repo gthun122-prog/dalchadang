@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.sajuhanjan.app",
+        "sha256_cert_fingerprints": ["82:A8:66:A7:4A:10:36:A2:66:2A:0B:D8:FE:06:07:C3:1A:2A:70:55:D6:B6:80:A5:C5:A2:B1:B0:EA:30:55:47"]
+      }
+    }]
